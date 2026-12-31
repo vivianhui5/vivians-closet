@@ -1,4 +1,4 @@
-my virtual closet :) 
+
 <table>
   <tr>
     <td width="33%" valign="top">take a photo and AI cleans it up<br><img src="docs/before-after.jpg" alt="before and after"></td>
