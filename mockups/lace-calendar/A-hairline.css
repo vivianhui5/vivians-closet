@@ -1,0 +1,6 @@
+/* A · Hairline: no fill. Weekday and date, weather beneath, a fine line under each header. Today: blue text and a blue underline. */
+.day .d { background: none; padding: 0 0 10px; border-bottom: 1px solid #e3e1dc; margin-bottom: 16px; }
+.day.today .d { background: none; border-bottom: 2px solid var(--blue); }
+.day.today .d .dn { color: var(--blue); font-weight: 500; }
+.day.today .d .g { color: var(--blue); }
+.day .d .wx { color: #6e6e6e; }

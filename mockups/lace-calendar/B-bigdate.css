@@ -1,0 +1,6 @@
+/* B · Big date: a small spaced weekday over a large light date, weather in grey, hairline under. Today's date in blue. */
+.day .d { background: none; padding: 0 0 10px; border-bottom: 1px solid #e3e1dc; margin-bottom: 16px; display: block; min-height: 0; }
+.day .d .dn { display: block; font-size: 0; }
+.day.today .d { background: none; border-bottom: 2px solid var(--blue); }
+.day .d > .g { display: none; }
+.day .d .wx { display: flex; margin-top: 4px; color: #6e6e6e; }

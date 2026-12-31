@@ -1,0 +1,4 @@
+/* a lace trim between the menu and the page */
+.nav { position: relative; padding-bottom: 32px; }
+.nav::after { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 17px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='17'%3E%3Cpath d='M0 0H24V6A12 10 0 0 1 0 6Z' fill='%23dfe7f6'/%3E%3Cpath d='M24 6A12 10 0 0 1 0 6' fill='none' stroke='%234169b8' stroke-opacity='.55'/%3E%3Ccircle cx='12' cy='8.6' r='2.3' fill='%23fff' stroke='%234169b8' stroke-opacity='.6' stroke-width='.8'/%3E%3Ccircle cx='4.5' cy='5' r='1' fill='%23fff'/%3E%3Ccircle cx='19.5' cy='5' r='1' fill='%23fff'/%3E%3Ccircle cx='8' cy='2' r='.8' fill='%23fff'/%3E%3Ccircle cx='16' cy='2' r='.8' fill='%23fff'/%3E%3Ccircle cx='12' cy='16.2' r='.9' fill='%234169b8' fill-opacity='.55'/%3E%3C/svg%3E") 0 0/24px 17px repeat-x; }
+main { padding-top: 34px; }
