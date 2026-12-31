@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivian's Closet: readability mockups</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ecebe8; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; padding: 50px 40px 100px; color: #111; }
+  .intro { width: 1240px; margin: 0 auto 40px; font-size: 15px; line-height: 1.6; }
+  .intro h1 { font-size: 22px; font-weight: 400; margin-bottom: 10px; }
+  .intro ul { margin: 10px 0 0 18px; color: #555; }
+  .pair { width: 1240px; margin: 0 auto 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .lbl { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #777; margin-bottom: 10px; }
+  .lbl b { color: #4169b8; font-weight: 600; }
+  .sec { width: 1240px; margin: 0 auto 14px; font-size: 17px; }
+
+  /* ---------- shared screen bits ---------- */
+  .screen { background: #fff; overflow: hidden; }
+  .ph { background: #f2f1ef; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: contain; padding: 10%; mix-blend-mode: multiply; display: block; }
+  .cover { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; aspect-ratio: 6/7; }
+  .cover > * { min-height: 0; }
+  .cover.one { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .empty { background: #f2f1ef; display: grid; place-items: center; }
+  .row { display: flex; justify-content: space-between; }
+  .nav { display: flex; align-items: center; }
+  .nav .links { margin-left: auto; display: flex; }
+  .heart { margin-left: 4px; position: relative; top: -1px; }
+  .h { display: flex; justify-content: space-between; align-items: center; }
+  .tools { display: flex; align-items: center; }
+  .sizes { display: flex; gap: 12px; color: #8a8a8a; align-items: center; }
+  .sizes .on { color: #4169b8; }
+  .grid4 { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .items { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .items .ph { aspect-ratio: 3/4; }
+  .cat { display: grid; grid-template-columns: 120px 1fr; }
+  .week { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .entry .cover { aspect-ratio: 3/4; }
+
+  /* ---------- BEFORE: current styles ---------- */
+  .before { font-size: 13px; line-height: 1.45; }
+  .before .g { color: #8a8a8a; }
+  .before .nav { padding: 22px 28px 0; }
+  .before .logo { font-size: 14px; font-weight: 600; letter-spacing: .28em; color: #4169b8; display: inline-flex; align-items: center; }
+  .before .links { gap: 22px; }
+  .before .links span { color: #8a8a8a; }
+  .before .links .on { color: #4169b8; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; }
+  .before main { padding: 30px 28px 40px; }
+  .before .h { margin-bottom: 22px; align-items: baseline; }
+  .before .tools { gap: 20px; }
+  .before .grid4 { gap: 28px 14px; }
+  .before .row { margin-top: 9px; }
+  .before .empty { color: #4169b8; font-weight: 500; }
+  .before .cat { gap: 28px; }
+  .before .cat .list div { padding: 3px 0; color: #8a8a8a; }
+  .before .cat .list .on, .before .cat .list .back { color: #4169b8; }
+  .before .cat .list .on { font-weight: 500; }
+  .before .cat .list .back { margin-bottom: 14px; }
+  .before .items { gap: 28px 14px; }
+  .before .items .nm { margin-top: 9px; }
+  .before .week { gap: 12px; }
+  .before .d { padding: 9px 10px; background: #eef2fa; margin-bottom: 14px; min-height: 52px; display: grid; grid-template-columns: 1fr auto; gap: 4px 6px; }
+  .before .today .d { background: #dfe7f6; border-bottom: 1px solid #4169b8; font-weight: 500; }
+  .before .wx { grid-column: 1/-1; font-size: 12px; display: flex; gap: 5px; align-items: center; font-weight: 400; }
+  .before .wx svg { color: #4169b8; }
+  .before .entry .nm { margin-top: 6px; font-size: 12px; color: #8a8a8a; }
+  .before .add { margin-top: 14px; color: #8a8a8a; }
+
+  /* ---------- AFTER: proposed ---------- */
+  .after { font-size: 14.5px; line-height: 1.5; }
+  .after .g { color: #6b6b6b; }                     /* darker grey: ~5:1 contrast instead of ~3.5:1 */
+  .after .nav { padding: 24px 28px 0; }
+  .after .logo { font-size: 14px; font-weight: 600; letter-spacing: .28em; color: #4169b8; display: inline-flex; align-items: center; }
+  .after .links { gap: 26px; font-size: 14.5px; }
+  .after .links span { color: #6b6b6b; }
+  .after .links .on { color: #4169b8; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+  .after main { padding: 40px 28px 44px; }
+  .after .h { margin-bottom: 26px; }
+  .after .title { font-size: 24px; font-weight: 300; letter-spacing: -.005em; }   /* page title: bigger, but light */
+  .after .title .g { font-size: 15px; font-weight: 400; margin-left: 8px; }
+  .after .tools { gap: 22px; }
+  .after .tools .up { color: #4169b8; }
+  .after .grid4 { gap: 32px 16px; }
+  .after .row { margin-top: 11px; }
+  .after .empty { color: #6b6b6b; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .after .cat { gap: 34px; }
+  .after .cat .list div { padding: 5px 0; color: #6b6b6b; }
+  .after .cat .list .on { color: #4169b8; }
+  .after .cat .list .back { color: #4169b8; margin-bottom: 16px; font-size: 13px; }
+  .after .items { gap: 30px 16px; }
+  .after .items .nm { margin-top: 11px; }
+  .after .week { gap: 16px; }
+  .after .d { padding: 0 0 12px; margin-bottom: 16px; border-bottom: 1px solid #e7e6e3; }
+  .after .d .wd { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6b6b6b; }
+  .after .d .dt { font-size: 26px; font-weight: 300; line-height: 1.15; margin: 2px 0 6px; }
+  .after .today .d { border-bottom-color: #4169b8; }
+  .after .today .d .wd, .after .today .d .dt { color: #4169b8; }
+  .after .wx { font-size: 13px; color: #6b6b6b; display: flex; gap: 6px; align-items: center; }
+  .after .wx svg { color: #8a8a8a; }
+  .after .entry .nm { margin-top: 8px; font-size: 13.5px; color: #444; }
+  .after .add { margin-top: 16px; color: #6b6b6b; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Readability pass: before and after</h1>
+  The same black, white, warm grey and French blue, and the same Helvetica. Four quiet changes:
+  <ul>
+    <li><b>Body text 13px → 14.5px</b>, with a little more line height and spacing.</li>
+    <li><b>Grey text darker</b> (#8a8a8a → #6b6b6b), so counts, links and captions pass contrast instead of fading.</li>
+    <li><b>Page titles 24px Light</b>: "Closet" and category names read as headings without getting heavy.</li>
+    <li><b>Calendar headers lose the blue fill</b>: a small uppercase weekday, a large light date and a hairline. Today is marked in blue only.</li>
+  </ul>
+</div>
+
+<!-- ===================== CLOSET ===================== -->
+<div class="sec">1 · Closet front</div>
+<div class="pair">
+  <div><div class="lbl">Before</div>
+    <div class="screen before" id="closet-before"></div></div>
+  <div><div class="lbl"><b>After</b></div>
+    <div class="screen after" id="closet-after"></div></div>
+</div>
+
+<!-- ===================== CATEGORY ===================== -->
+<div class="sec">2 · Category page</div>
+<div class="pair">
+  <div><div class="lbl">Before</div>
+    <div class="screen before" id="cat-before"></div></div>
+  <div><div class="lbl"><b>After</b></div>
+    <div class="screen after" id="cat-after"></div></div>
+</div>
+
+<!-- ===================== CALENDAR ===================== -->
+<div class="sec">3 · Calendar week</div>
+<div class="pair">
+  <div><div class="lbl">Before</div>
+    <div class="screen before" id="cal-before"></div></div>
+  <div><div class="lbl"><b>After</b></div>
+    <div class="screen after" id="cal-after"></div></div>
+</div>
+
+<script>
+const img = (n) => `<div class="ph"><img src="img/${n}.webp" alt=""></div>`;
+const heart = `<svg class="heart" width="13" height="12" viewBox="0 0 24 22"><path d="M12 20.5s-8.5-5.2-10.2-10.6C.6 6 3 2 6.9 2 9.3 2 11 3.4 12 5.2 13 3.4 14.7 2 17.1 2 21 2 23.4 6 22.2 9.9 20.5 15.3 12 20.5 12 20.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const nav = `<div class="nav"><span class="logo">VIVIAN'S CLOSET${heart}</span><div class="links"><span class="on">Closet</span><span>Calendar</span><span>Packing</span><span>Library</span><span>Stats</span></div></div>`;
+const bars = (n) => { const w = 4 + n * 3.2, gap = 1.6, b = (w - gap * (n - 1)) / n;
+  return `<svg width="${w}" height="15" viewBox="0 0 ${w} 15">${Array.from({length:n},(_,i)=>`<rect x="${i*(b+gap)}" width="${b}" height="15" fill="currentColor"/>`).join("")}</svg>`; };
+const sizes = `<span class="sizes">${[2,3,4,5].map((n,i)=>`<span class="${i===1?'on':''}">${bars(n)}</span>`).join("")}</span>`;
+
+const cats = [
+  ["Tops", ["tee","shirt","satin","shell"], 24],
+  ["Knits", ["navysw","greensw","brownsw","knit"], 11],
+  ["Jackets", ["blazer","bomber","denim","crochet"], 7],
+  ["Bottoms", ["jeans","trouser","blkjeans","jeans2"], 15],
+  ["Shoes", ["loafer","sneaker","loafer2","choc"], 9],
+  ["Swim", [], 0],
+];
+const tile = ([name, ims, n], after) => `<div>
+  <div class="cover${ims.length ? '' : ' one'}">${ims.length ? ims.map(img).join("") : `<div class="empty">${after ? 'Empty' : '+ Add photos'}</div>`}</div>
+  <div class="row"><span>${name}</span><span class="g">${n}</span></div></div>`;
+
+document.getElementById("closet-before").innerHTML = nav + `<main>
+  <div class="h"><span>Closet <span class="g">66</span></span>
+    <span class="tools">${sizes}<span>Upload photos</span></span></div>
+  <div class="grid4">${cats.map((c) => tile(c, false)).join("")}</div></main>`;
+document.getElementById("closet-after").innerHTML = nav + `<main>
+  <div class="h"><span class="title">Closet<span class="g">66</span></span>
+    <span class="tools"><span class="up">Upload photos</span>${sizes}</span></div>
+  <div class="grid4">${cats.map((c) => tile(c, true)).join("")}</div></main>`;
+
+const list = (after) => `<div class="list"><div class="back">← Closet</div>${["Bottoms","Jackets","Knits","Shoes","Swim","Tops"].map(c=>`<div class="${c==='Knits'?'on':''}">${c}</div>`).join("")}</div>`;
+const knits = [["navysw","Navy crewneck"],["greensw","Green cardigan"],["brownsw","Brown wool jumper"],["knit","Cream cable knit"],["crew","Grey crewneck"],["tee2","Ribbed long sleeve"]];
+const items = knits.map(([i,n]) => `<div>${img(i)}<div class="nm">${n}</div></div>`).join("");
+document.getElementById("cat-before").innerHTML = nav + `<main><div class="cat">${list(false)}<div>
+  <div class="h"><span>Knits <span class="g">11</span> &nbsp; <span class="g">Rename</span></span>${sizes}</div>
+  <div class="items">${items}</div></div></div></main>`;
+document.getElementById("cat-after").innerHTML = nav + `<main><div class="cat">${list(true)}<div>
+  <div class="h"><span><span class="title">Knits<span class="g">11</span></span> &nbsp;&nbsp; <span class="g" style="font-size:13.5px">Rename</span></span>${sizes}</div>
+  <div class="items">${items}</div></div></div></main>`;
+
+const sun = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>`;
+const cloud = `<svg width="15" height="14" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18h10.5a4.5 4.5 0 0 0 .4-9A6 6 0 0 0 6.3 10.5 3.8 3.8 0 0 0 7 18z"/></svg>`;
+const days = [
+  ["Mon", 14, sun, "48° / 36°", ["blazer","trouser","loafer","shell"], "Office"],
+  ["Tue", 15, cloud, "45° / 33°", ["navysw","jeans","sneaker"], "Errands"],
+  ["Wed", 16, sun, "51° / 38°", ["satin","blkjeans","loafer2","choc"], "Dinner"],
+  ["Thu", 17, cloud, "44° / 31°", [], ""],
+];
+const cal = (after) => days.map(([wd, dt, ic, t, ims, nm], i) => {
+  const today = i === 1;
+  const head = after
+    ? `<div class="d"><div class="wd">${wd}${today ? ' · Today' : ''}</div><div class="dt">${dt}</div><div class="wx">${ic}${t}</div></div>`
+    : `<div class="d"><span>${wd} ${dt}</span>${today ? '<span class="g">Today</span>' : '<span></span>'}<span class="wx">${ic}${t}</span></div>`;
+  const body = ims.length ? `<div class="entry"><div class="cover${ims.length===3?'':''}">${ims.map(img).join("")}${ims.length===3?'<div class="ph"></div>':''}</div><div class="nm">${nm}</div></div>` : "";
+  return `<div class="${today ? 'today' : ''}">${head}${body}<div class="add">+ Outfit</div></div>`;
+}).join("");
+document.getElementById("cal-before").innerHTML = nav.replace('class="on">Closet</span><span>Calendar', '>Closet</span><span class="on">Calendar') + `<main><div class="h" style="margin-bottom:22px"><span>December 14 – 20</span><span class="g">Boston</span></div><div class="week">${cal(false)}</div></main>`;
+document.getElementById("cal-after").innerHTML = nav.replace('class="on">Closet</span><span>Calendar', '>Closet</span><span class="on">Calendar') + `<main><div class="h"><span class="title">December 14 – 20</span><span class="g">Boston</span></div><div class="week">${cal(true)}</div></main>`;
+</script>
+</body>
+</html>
