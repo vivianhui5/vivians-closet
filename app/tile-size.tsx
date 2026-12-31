@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 
 // How many pieces fit on screen: large tiles, then about 20, 50 or 100 at a time. Remembered per browser.
 export const SIZES = [
-  { key: "l", label: "Large" },
-  { key: "20", label: "20" },
-  { key: "50", label: "50" },
-  { key: "100", label: "100" },
+  { key: "l", label: "Large", grid: 2 },
+  { key: "20", label: "20", grid: 3 },
+  { key: "50", label: "50", grid: 4 },
+  { key: "100", label: "100", grid: 5 },
 ] as const;
 export type Size = (typeof SIZES)[number]["key"];
 
@@ -26,16 +26,17 @@ export function useTileSize(storageKey: string) {
 
 export function SizePicker({ size, choose }: { size: Size; choose: (s: Size) => void }) {
   return (
-    <span className="sizes" role="group" aria-label="Tile size">
+    <span className="sizes icons" role="group" aria-label="Tile size">
       {SIZES.map((s) => (
         <button
           key={s.key}
           className={size === s.key ? "on" : ""}
           aria-pressed={size === s.key}
           title={s.key === "l" ? "Large tiles" : `About ${s.label} on screen`}
+          aria-label={s.key === "l" ? "Large tiles" : `About ${s.label} on screen`}
           onClick={() => choose(s.key)}
         >
-          {s.label}
+          <GridIcon n={s.grid} />
         </button>
       ))}
     </span>
