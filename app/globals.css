@@ -404,3 +404,16 @@ body { font-size: 14px; line-height: 1.5; }
 body::before { content: ""; display: block; height: 12px; background: var(--grain) 0 0/160px 160px, var(--blue); }
 .nav .logo .heart { color: var(--riso-red); margin-left: 7px; top: -2px; }
 .cat .list a.on::before { content: "♥"; color: var(--riso-red); margin-right: 6px; font-size: 12px; }
+
+/* calendar: no fill behind the days, thin rules between them, today in blue text */
+.week { gap: 0; }
+.day { padding: 0 12px 10px; border-left: 1px solid var(--line); }
+.day:first-child { border-left: none; padding-left: 0; }
+.day:last-child { padding-right: 0; }
+.day .d, .day.today .d { background: none; border: none; padding: 0; margin-bottom: 16px; min-height: 0; }
+.day.today .d .dn, .day.today .d .g { color: var(--blue); }
+.day .d .wx svg { color: var(--grey); }
+.day.today .d .wx svg { color: var(--blue); }
+@media (max-width: 760px) {
+  .day, .day:first-child { border-left: none; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+}

@@ -122,9 +122,13 @@ export default function SuitcaseView({
         </span>
       </div>
       {looks.length === 0 ? (
-        <p className="g">
-          Add outfits you already have, or create new ones from what&apos;s in this suitcase or your closet.
-        </p>
+        <div className="tiles small">
+          <button className="tile" onClick={() => setPicking("outfits")}>
+            <div className="cover one">
+              <div className="empty">+ Add outfit</div>
+            </div>
+          </button>
+        </div>
       ) : (
         <div className="tiles small">
           {looks.map((o) => (
@@ -164,7 +168,13 @@ export default function SuitcaseView({
         </button>
       </div>
       {list.length === 0 ? (
-        <p className="g">Pieces from the outfits show up here, plus anything extra you add.</p>
+        <div className="items">
+          <button className="tile" onClick={() => setPicking("pieces")}>
+            <div className="cover one">
+              <div className="empty">+ Add pieces</div>
+            </div>
+          </button>
+        </div>
       ) : (
         <div className="items">
           {list.map(({ piece, outfits: names, extra }) => (
