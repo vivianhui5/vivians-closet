@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivian's Closet — Mockups</title>
+<style>
+  :root {
+    --bg: #f6f5f3;
+    --white: #ffffff;
+    --tile: #f2f1ef;
+    --ink: #111111;
+    --grey: #8a8a8a;
+    --line: #e7e6e3;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; padding: 70px 40px 120px; }
+  .g { color: var(--grey); }
+  .u { text-decoration: underline; text-underline-offset: 3px; }
+
+  .cap { width: 1200px; margin: 0 auto 14px; color: var(--grey); font-size: 12px; }
+  .screen { width: 1200px; margin: 0 auto 110px; background: var(--white); }
+
+  /* nav */
+  .nav { display: flex; align-items: center; padding: 26px 40px 0; }
+  .nav .logo { font-size: 13px; letter-spacing: .02em; }
+  .nav .links { margin-left: auto; display: flex; gap: 28px; }
+  .nav .links span { color: var(--grey); }
+  .nav .links span.on { color: var(--ink); }
+
+  /* photo tile */
+  .ph { background: var(--tile); aspect-ratio: 3/4; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 12%; }
+
+  /* closet front */
+  .front { padding: 70px 40px 90px; }
+  .front .h { margin-bottom: 26px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 16px; }
+  .tiles .row { display: flex; justify-content: space-between; margin-top: 10px; }
+
+  .cover { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 3/4; background: var(--white); }
+  .cover .ph { aspect-ratio: auto; }
+  .cover.one { grid-template-columns: 1fr; }
+  .cover .blank { background: var(--tile); }
+  .tiles .row .edit { color: var(--grey); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* choose cover */
+  .pick { display: grid; grid-template-columns: 1fr 260px; gap: 60px; padding: 60px 40px 90px; }
+  .pick .h { display: flex; justify-content: space-between; margin-bottom: 22px; }
+  .pick .all { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pick .all > div { position: relative; }
+  .pick .all .nm { margin-top: 8px; }
+  .pick .all .sel .ph { outline: 1px solid var(--ink); outline-offset: 3px; }
+  .pick .all .num { position: absolute; top: 8px; left: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; display: grid; place-items: center; }
+  .pick .prev .g { margin-bottom: 10px; }
+  .pick .prev .btn { margin-top: 20px; background: var(--ink); color: #fff; text-align: center; padding: 12px; }
+
+  /* category */
+  .cat { display: grid; grid-template-columns: 180px 1fr; gap: 40px; padding: 70px 40px 90px; }
+  .cat .list div { padding: 3px 0; color: var(--grey); }
+  .cat .list div.on { color: var(--ink); }
+  .cat .list .back { color: var(--ink); margin-bottom: 18px; }
+  .cat .h { display: flex; justify-content: space-between; margin-bottom: 26px; }
+  .rail { border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 40px; }
+  .rail .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .rail .nm { margin-top: 10px; }
+
+  /* piece */
+  .piece { display: grid; grid-template-columns: 440px 1fr; gap: 80px; padding: 50px 40px 90px 160px; }
+  .piece .info { padding-top: 20px; max-width: 360px; }
+  .piece .rows { margin-top: 30px; }
+  .piece .rows div { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); }
+  .thumbs { display: flex; gap: 8px; margin-top: 10px; }
+  .thumbs .ph { width: 64px; }
+
+  /* calendar */
+  .cal { padding: 60px 40px 80px; }
+  .cal .h { display: flex; justify-content: space-between; margin-bottom: 26px; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+  .day .d { padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 16px; display: flex; justify-content: space-between; }
+  .day.today .d { border-bottom-color: var(--ink); }
+  .ev { margin-bottom: 22px; }
+  .ev .t { margin-bottom: 8px; }
+  .ev .looks { display: flex; gap: 3px; }
+  .ev .looks .ph { flex: 1; }
+  .ev .empty { aspect-ratio: 2/1; background: var(--tile); display: grid; place-items: center; color: var(--grey); }
+
+  /* outfit */
+  .outfit { display: grid; grid-template-columns: 560px 1fr; gap: 80px; padding: 50px 40px 90px 160px; }
+  .collage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .outfit .info { padding-top: 20px; max-width: 360px; }
+  .plist { margin-top: 30px; }
+  .plist div { display: flex; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .plist .ph { width: 36px; }
+  .plist span:last-child { margin-left: auto; color: var(--grey); }
+
+  /* add */
+  .add { padding: 60px 40px 90px; }
+  .add .top { display: grid; grid-template-columns: 1fr 240px; gap: 16px; }
+  .drop { background: var(--tile); height: 220px; display: grid; place-items: center; text-align: center; }
+  .qr { background: var(--tile); height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  .qr .code { width: 84px; height: 84px; }
+  .ready .h { display: flex; justify-content: space-between; margin: 50px 0 18px; }
+  .ready .items { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .ready .nm { margin-top: 10px; }
+  .ready .wait .ph { opacity: .45; }
+
+  /* phones */
+  .phones { width: 1200px; margin: 0 auto 60px; display: flex; gap: 60px; }
+  .phone { width: 270px; height: 570px; background: var(--white); border-radius: 34px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .phone .pad { padding: 54px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+  .phone .btn { margin-top: auto; background: var(--ink); color: #fff; text-align: center; padding: 13px; }
+  .cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cam .shut { position: absolute; bottom: 40px; left: 50%; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; }
+  .cam .shut div { width: 46px; height: 46px; border-radius: 50%; background: #fff; }
+  .mtiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+  .mtiles .nm { margin-top: 6px; font-size: 12px; }
+
+  .credit { width: 1200px; margin: 0 auto; color: var(--grey); font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div class="cap">Closet</div>
+<div class="screen">
+  <div class="nav" data-on="Closet"></div>
+  <div class="front">
+    <div class="h">Closet <span class="g">24</span></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</div>
+
+<div class="cap">Choose a cover: pick any 4 pieces</div>
+<div class="screen">
+  <div class="nav" data-on="Closet"></div>
+  <div class="pick">
+    <div>
+      <div class="h"><span>Sweaters <span class="g">cover</span></span><span class="g">Choose 4</span></div>
+      <div class="all" id="pickAll"></div>
+    </div>
+    <div class="prev"><div class="g">Preview</div><div id="pickPrev"></div><div class="btn">Save cover</div></div>
+  </div>
+</div>
+
+<div class="cap">Inside a category</div>
+<div class="screen">
+  <div class="nav" data-on="Closet"></div>
+  <div class="cat">
+    <div class="list" id="catList"></div>
+    <div>
+      <div class="h"><span>Sweaters <span class="g">5</span></span><span class="g">Sort: Most worn</span></div>
+      <div id="rails"></div>
+    </div>
+  </div>
+</div>
+
+<div class="cap">A piece</div>
+<div class="screen">
+  <div class="nav" data-on="Closet"></div>
+  <div class="piece" id="piece"></div>
+</div>
+
+<div class="cap">Calendar: several events a day, an outfit for each</div>
+<div class="screen">
+  <div class="nav" data-on="Calendar"></div>
+  <div class="cal">
+    <div class="h"><span>December 29 – January 4</span><span class="g">Previous &nbsp; Next</span></div>
+    <div class="week" id="week"></div>
+  </div>
+</div>
+
+<div class="cap">An outfit</div>
+<div class="screen">
+  <div class="nav" data-on="Outfits"></div>
+  <div class="outfit" id="outfit"></div>
+</div>
+
+<div class="cap">Add</div>
+<div class="screen">
+  <div class="nav" data-on="Add"></div>
+  <div class="add">
+    <div class="top">
+      <div class="drop"><div>Drop photos<br><span class="g">or browse</span></div></div>
+      <div class="qr"><div class="code" id="qr"></div><span class="g">Use your phone</span></div>
+    </div>
+    <div class="ready">
+      <div class="h"><span>Ready <span class="g">3 of 5</span></span><span class="u">Add to closet</span></div>
+      <div class="items" id="ready"></div>
+    </div>
+  </div>
+</div>
+
+<div class="cap">Phone</div>
+<div class="phones">
+  <div class="phone cam"><img id="camImg" alt=""><div class="shut"><div></div></div></div>
+  <div class="phone"><div class="pad" id="mReview"></div></div>
+  <div class="phone"><div class="pad" id="mCloset"></div></div>
+</div>
+
+<p class="credit">Photos from Unsplash, standing in for your own. Backgrounds removed with the free remover; hangers and hands will go once the front-view AI step is added.</p>
+
+<script>
+const U = (id, w=700) => `https://images.unsplash.com/${id}?w=${w}&q=80&auto=format`;
+// cutouts made with the free background remover (img/*.webp)
+const P = {
+  satin:   ['Champagne satin shirt','Blouses'],
+  shell:   ['Black silk shell','Blouses'],
+  shirt:   ['White linen shirt','Blouses'],
+  crochet: ['Cream crochet top','Blouses'],
+  tee:     ['White tee','Basics'],
+  crew:    ['White sweatshirt','Basics'],
+  tee2:    ['Grey tee','Basics'],
+  choc:    ['Chocolate knit','Sweaters'],
+  knit:    ['Ivory open knit','Sweaters'],
+  navysw:  ['Navy crewneck','Sweaters'],
+  brownsw: ['Cocoa crewneck','Sweaters'],
+  greensw: ['Green cable knit','Sweaters'],
+  jeans:   ['Straight jeans','Pants'],
+  jeans2:  ['Dark straight jeans','Pants'],
+  trouser: ['Taupe trouser','Pants'],
+  blkjeans:['Black jeans','Pants'],
+  loafer:  ['Woven loafer','Shoes'],
+  loafer2: ['Studded loafer','Shoes'],
+  sneaker: ['White leather sneaker','Shoes'],
+  blazer:  ['Grey wool blazer','Jackets'],
+  bomber:  ['Cognac bomber','Jackets'],
+  denim:   ['Denim jacket','Jackets'],
+  gym:     ['Training set','Workout'],
+  bra:     ['Sports bra','Workout'],
+};
+const ALIAS = { oat:'navysw', ecru:'brownsw', brown:'greensw', sand:'trouser', black:'blkjeans', coat:'blazer', lounge:'gym', blouse:'satin', skirt:'jeans2' };
+const K = k => ALIAS[k] || k;
+const ph = (k) => { k = K(k); return `<div class="ph"><img src="img/${k}.webp" alt="${P[k][0]}"></div>`; };
+const NM = k => P[K(k)][0], CT = k => P[K(k)][1];
+const KNIT_PHOTO = 'photo-1773747310674-b42a55d72003';
+const $ = id => document.getElementById(id);
+const CATS = [['Blouses','satin',4],['Basics','tee',3],['Sweaters','choc',5],['Pants','jeans',4],['Skirts','',0],['Shoes','loafer2',3],['Workout','gym',2],['Jackets','blazer',3]];
+const COVERS = { Blouses:['satin','shell','shirt','crochet'], Basics:['tee','crew','tee2'], Sweaters:['choc','knit','navysw','greensw'], Pants:['jeans','trouser','blkjeans','jeans2'], Skirts:[], Shoes:['loafer2','sneaker','loafer'], Workout:['gym','bra'], Jackets:['blazer','bomber','denim'] };
+const cover = (ks, w=300) => ks.length === 0 ? `<div class="cover one"><div class="blank" style="display:grid;place-items:center;color:var(--grey)">+ Add a piece</div></div>` : ks.length === 2 ? `<div class="cover" style="grid-template-rows:1fr">${ks.map(k=>ph(k,w)).join('')}</div>` : ks.length === 1 ? `<div class="cover one">${ph(ks[0],w*2)}</div>` : `<div class="cover">${[0,1,2,3].map(i => ks[i] ? ph(ks[i],w) : '<div class="blank"></div>').join('')}</div>`;
+
+document.querySelectorAll('.nav').forEach(n => {
+  n.innerHTML = `<span class="logo">Vivian's Closet</span>
+    <div class="links">${['Closet','Outfits','Calendar','Add'].map(l => `<span class="${l===n.dataset.on?'on':''}">${l}</span>`).join('')}</div>`;
+});
+
+/* closet front */
+$('tiles').innerHTML = CATS.map(([c,k,n]) => `<div>${cover(COVERS[c])}<div class="row"><span>${c} <span class="g">${n}</span></span>${c==='Sweaters'?'<span class="edit">Edit cover</span>':''}</div></div>`).join('');
+
+/* choose cover */
+const SW = ['choc','knit','navysw','brownsw','greensw'], CHOSEN = ['choc','knit','navysw','greensw'];
+$('pickAll').innerHTML = SW.map(k => { const i = CHOSEN.indexOf(k); return `<div class="${i>=0?'sel':''}">${ph(k,400)}${i>=0?`<span class="num">${i+1}</span>`:''}<div class="nm ${i>=0?'':'g'}">${NM(k)}</div></div>`; }).join('');
+$('pickPrev').innerHTML = cover(CHOSEN, 300);
+
+/* category */
+$('catList').innerHTML = `<div class="back">← Closet</div>` + CATS.map(([c]) => `<div class="${c==='Sweaters'?'on':''}">${c}</div>`).join('');
+$('rails').innerHTML = [['choc','knit','navysw','greensw'],['brownsw']].map(row =>
+  `<div class="rail"><div class="items">${row.map(k => `<div>${ph(k,500)}<div class="nm">${NM(k)}</div></div>`).join('')}</div></div>`).join('');
+
+/* piece */
+$('piece').innerHTML = `${ph('coat',900)}
+  <div class="info">
+    <div>Grey wool blazer</div><div class="g">Jackets</div>
+    <div class="rows">
+      <div><span class="g">Worn</span><span>14 times</span></div>
+      <div><span class="g">Last worn</span><span>December 22</span></div>
+      <div><span class="g">Added</span><span>October 2</span></div>
+    </div>
+    <div class="g" style="margin-top:30px">Worn with</div>
+    <div class="thumbs">${['shirt','oat','black','jeans','loafer'].map(k=>ph(k,200)).join('')}</div>
+    <div class="u" style="margin-top:30px">Create outfit</div>
+  </div>`;
+
+/* calendar */
+const WEEK = [
+  ['Mon',29,[['9:00','Work',['oat','black','loafer']],['18:30','Pilates',['bra','lounge']]]],
+  ['Tue',30,[['9:00','Work',['coat','shirt','sand']],['19:30','Dinner with Mia',['shell','skirt','loafer']]],1],
+  ['Wed',31,[['12:00','Errands',['denim','tee','jeans']],['21:00','New Year’s Eve',['coat','shell','black']]]],
+  ['Thu',1,[['11:00','Brunch',['knit','jeans','sneaker']]]],
+  ['Fri',2,[['9:00','Work',['choc','sand','loafer']],['20:00','Drinks',null]]],
+  ['Sat',3,[['8:00','Run',['bra','lounge']],['14:00','Museum',['bomber','crew','jeans']]]],
+  ['Sun',4,[]],
+];
+$('week').innerHTML = WEEK.map(([d,n,evs,today]) => `
+  <div class="day ${today?'today':''}">
+    <div class="d"><span>${d} ${n}</span>${today?'<span class="g">Today</span>':''}</div>
+    ${evs.map(([t,name,ks]) => `<div class="ev"><div class="t"><span class="g">${t}</span> ${name}</div>${ks?`<div class="looks">${ks.map(k=>ph(k,200)).join('')}</div>`:'<div class="empty">Choose</div>'}</div>`).join('')}
+    <div class="g">+ Event</div>
+  </div>`).join('');
+
+/* outfit */
+$('outfit').innerHTML = `<div class="collage">${ph('coat',700)}${ph('shell',700)}${ph('black',700)}${ph('loafer',700)}</div>
+  <div class="info">
+    <div>New Year’s Eve</div><div class="g">Wednesday, December 31, 21:00</div>
+    <div class="plist">${['coat','shell','black','loafer'].map(k=>`<div>${ph(k)}<span>${NM(k)}</span><span>${CT(k)}</span></div>`).join('')}</div>
+    <div class="u" style="margin-top:30px">Edit</div>
+  </div>`;
+
+/* add */
+(() => { let s=11, r=()=> (s=(s*9301+49297)%233280)/233280, c='';
+  for (let y=0;y<21;y++) for (let x=0;x<21;x++){ const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+    if (f){ const lx=x%14, ly=y%14; if (lx===0||lx===6||ly===0||ly===6||(lx>1&&lx<5&&ly>1&&ly<5)) c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+    else if (r()>.55) c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+  $('qr').innerHTML = `<svg viewBox="0 0 21 21" width="100%" height="100%" fill="#111" shape-rendering="crispEdges">${c}</svg>`; })();
+$('ready').innerHTML = [['choc',1],['knit',1],['denim',1],['bomber',0],['sneaker',0]].map(([k,done]) =>
+  `<div class="${done?'':'wait'}">${ph(k)}<div class="nm ${done?'':'g'}">${done?NM(k):'…'}</div></div>`).join('');
+
+/* phone */
+$('camImg').src = U(KNIT_PHOTO, 600);
+$('mReview').innerHTML = `${ph('choc',500)}<div style="margin-top:14px">Chocolate knit</div><div class="g">Sweaters</div><div class="btn">Add to closet</div>`;
+$('mCloset').innerHTML = `<div style="margin-bottom:16px">Closet <span class="g">24</span></div>
+  <div class="mtiles">${CATS.slice(0,6).map(([c,k,n])=>`<div>${cover(COVERS[c],200)}<div class="nm">${c} <span class="g">${n}</span></div></div>`).join('')}</div>`;
+</script>
+</body>
+</html>
