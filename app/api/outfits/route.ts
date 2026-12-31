@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { events, outfits } from "@/lib/plans";
+import { events, outfits, suitcases } from "@/lib/plans";
 
 export const runtime = "nodejs";
 
@@ -7,7 +7,7 @@ export async function GET() {
   return NextResponse.json(await outfits.list());
 }
 
-// { name, pieceIds, eventId? } — eventId puts the new outfit straight onto that calendar event.
+// { name, pieceIds, eventId?, suitcaseId? } — puts the new outfit straight onto that event / into that suitcase.
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const pieceIds = Array.isArray(body.pieceIds) ? body.pieceIds.filter((x: unknown) => typeof x === "string") : [];
@@ -18,5 +18,9 @@ export async function POST(req: Request) {
     createdAt: new Date().toISOString(),
   });
   if (typeof body.eventId === "string") await events.update(body.eventId, { outfitId: outfit.id });
+  if (typeof body.suitcaseId === "string") {
+    const sc = await suitcases.get(body.suitcaseId);
+    if (sc) await suitcases.update(sc.id, { outfitIds: [...sc.outfitIds, outfit.id] });
+  }
   return NextResponse.json(outfit);
 }

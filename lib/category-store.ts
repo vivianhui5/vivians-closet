@@ -1,9 +1,10 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { DATA_DIR } from "./paths";
 import { DEFAULT_CATEGORIES, slug, type Category } from "./categories";
 
 // data/categories.json holds the closet's categories in display order.
-const DATA = path.join(process.cwd(), "data");
+const DATA = DATA_DIR;
 const FILE = path.join(DATA, "categories.json");
 
 export async function listCategories(): Promise<Category[]> {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { events, outfits, type Outfit } from "@/lib/plans";
+import { events, outfits, suitcases, type Outfit } from "@/lib/plans";
 
 export const runtime = "nodejs";
 type Ctx = { params: Promise<{ id: string }> };
@@ -21,5 +21,6 @@ export async function DELETE(_req: Request, { params }: Ctx) {
   const { id } = await params;
   await outfits.remove(id);
   await events.updateAll((e) => (e.outfitId === id ? { ...e, outfitId: null } : e));
+  await suitcases.updateAll((s) => ({ ...s, outfitIds: s.outfitIds.filter((x) => x !== id) }));
   return NextResponse.json({ ok: true });
 }

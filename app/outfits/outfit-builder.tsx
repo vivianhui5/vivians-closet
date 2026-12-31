@@ -14,22 +14,27 @@ export default function OutfitBuilder({
   categories,
   outfit,
   event,
+  suitcase,
 }: {
   pieces: Piece[];
   categories: string[];
   outfit?: Outfit;
   event?: { id: string; date: string; label: string };
+  suitcase?: { id: string; name: string; pieceIds: string[] };
 }) {
   const router = useRouter();
   const byId = useMemo(() => new Map(pieces.map((p) => [p.id, p])), [pieces]);
   const [chosen, setChosen] = useState<string[]>(outfit?.pieceIds.filter((id) => byId.has(id)) ?? []);
   const [name, setName] = useState(outfit?.name ?? (event ? event.label.split(" · ")[0] : ""));
-  const [filter, setFilter] = useState<string>("All");
+  const IN_SUITCASE = "In suitcase";
+  const packable = suitcase ? pieces.filter((p) => suitcase.pieceIds.includes(p.id)) : [];
+  const [filter, setFilter] = useState<string>(packable.length ? IN_SUITCASE : "All");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const back = event ? `/calendar?week=${weekStart(event.date)}` : "/outfits";
-  const shown = filter === "All" ? pieces : pieces.filter((p) => p.category === filter);
+  const back = event ? `/calendar?week=${weekStart(event.date)}` : suitcase ? `/packing/${suitcase.id}` : "/outfits";
+  const shown =
+    filter === "All" ? pieces : filter === IN_SUITCASE ? packable : pieces.filter((p) => p.category === filter);
   const selected = chosen.map((id) => byId.get(id)!).filter(Boolean);
 
   const toggle = (id: string) =>
@@ -41,7 +46,7 @@ export default function OutfitBuilder({
     const res = await fetch(outfit ? `/api/outfits/${outfit.id}` : "/api/outfits", {
       method: outfit ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, pieceIds: chosen, eventId: event?.id }),
+      body: JSON.stringify({ name, pieceIds: chosen, eventId: event?.id, suitcaseId: outfit ? undefined : suitcase?.id }),
     });
     if (!res.ok) {
       setError((await res.json()).error || "Couldn't save.");
@@ -63,10 +68,11 @@ export default function OutfitBuilder({
       <div className="h">
         <span>
           <Link href={back} className="g">
-            ← {event ? "Calendar" : "Outfits"}
+            ← {event ? "Calendar" : suitcase ? suitcase.name : "Outfits"}
           </Link>
         </span>
         {event && <span className="g">For {event.label}</span>}
+        {suitcase && !outfit && <span className="g">Goes into {suitcase.name} and your outfits</span>}
       </div>
 
       <div className="builder">
@@ -101,8 +107,8 @@ export default function OutfitBuilder({
 
         <section>
           <div className="filters">
-            {["All", ...categories].map((c) => {
-              const n = c === "All" ? pieces.length : pieces.filter((p) => p.category === c).length;
+            {[...(packable.length ? [IN_SUITCASE] : []), "All", ...categories].map((c) => {
+              const n = c === "All" ? pieces.length : c === IN_SUITCASE ? packable.length : pieces.filter((p) => p.category === c).length;
               if (!n && c !== "All") return null;
               return (
                 <button key={c} className={filter === c ? "on" : ""} onClick={() => setFilter(c)}>

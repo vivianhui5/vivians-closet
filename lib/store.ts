@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { DATA_DIR } from "./paths";
 import { randomUUID } from "node:crypto";
 import type { Category } from "./categories";
 
@@ -30,7 +31,7 @@ export const MIME_BY_EXT: Record<string, string> = {
   heif: "image/heif",
 };
 
-const DATA = path.join(process.cwd(), "data");
+const DATA = DATA_DIR;
 export const IMAGES = path.join(DATA, "images");
 const DB = path.join(DATA, "pieces.json");
 

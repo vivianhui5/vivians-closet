@@ -9,7 +9,9 @@ export default function Nav({ toReview }: { toReview: number }) {
   const links = [
     { href: "/", label: "Closet", on: path === "/" || path.startsWith("/closet") },
     { href: "/outfits", label: "Outfits", on: path.startsWith("/outfits") },
+    { href: "/packing", label: "Packing", on: path.startsWith("/packing") },
     { href: "/calendar", label: "Calendar", on: path.startsWith("/calendar") },
+    { href: "/stats", label: "Stats", on: path.startsWith("/stats") },
   ];
   return (
     <nav className="nav">

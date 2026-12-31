@@ -1,10 +1,11 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { DATA_DIR } from "./paths";
 import { randomUUID } from "node:crypto";
 
 // A tiny JSON-file collection (data/<name>.json) with serialised, atomic writes.
 export function collection<T extends { id: string }>(name: string) {
-  const DATA = path.join(process.cwd(), "data");
+  const DATA = DATA_DIR;
   const FILE = path.join(DATA, `${name}.json`);
   let queue: Promise<unknown> = Promise.resolve();
 
