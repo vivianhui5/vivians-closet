@@ -17,6 +17,11 @@ export async function PATCH(req: Request, { params }: Ctx) {
     const v = ids(body[k]);
     if (v) patch[k] = v;
   }
+  if (body.labels && typeof body.labels === "object") {
+    const labels: Record<string, string> = {};
+    for (const [k, v] of Object.entries(body.labels)) if (typeof v === "string" && v.trim()) labels[k] = v.trim().slice(0, 60);
+    patch.labels = labels;
+  }
   const s = await suitcases.update(id, patch);
   return s ? NextResponse.json(s) : NextResponse.json({ error: "Not found." }, { status: 404 });
 }

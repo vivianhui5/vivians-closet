@@ -112,7 +112,20 @@ export default function PieceEditor({
               onNew={() => setNaming(true)}
             />
           )}
-          {p.color && <span className="g">{p.color}</span>}
+          <label className="field color">
+            <span className="g">Colour</span>
+            <input
+              defaultValue={p.color}
+              aria-label="Colour"
+              placeholder="Colour"
+              maxLength={30}
+              onBlur={(e) => {
+                const v = e.target.value.trim();
+                if (v !== p.color) save({ color: v });
+              }}
+              onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+            />
+          </label>
           {error && <span className="err">{error}</span>}
           <div className="links">
             <Link href={`/outfits?piece=${p.id}`} className="g link">

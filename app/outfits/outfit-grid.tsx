@@ -2,12 +2,16 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { fmt } from "@/lib/dates";
 import type { Outfit } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
 import Cover from "../cover";
 import PieceImage from "../piece-image";
 
-type Look = Outfit & { pieces: Piece[] };
+type Look = Outfit & { pieces: Piece[]; days: { date: string; label: string }[] };
+
+const when = (d: { date: string; label: string }) =>
+  `${fmt(d.date, { month: "short", day: "numeric" })}${d.label ? ` · ${d.label}` : ""}`;
 
 const words = (s: string) => s.toLowerCase().split(/\s+/).filter(Boolean);
 const matches = (p: Piece, q: string[]) =>
@@ -24,9 +28,9 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
   const shown = useMemo(() => {
     if (piece) return looks.filter((o) => o.pieces.some((p) => p.id === piece.id));
     if (!q.length) return looks;
-    // Outfits whose name matches, or that use a piece matching every word.
+    // Outfits that use a piece matching every word.
     return looks.filter(
-      (o) => q.every((w) => o.name.toLowerCase().includes(w)) || o.pieces.some((p) => matches(p, q)),
+      (o) => o.pieces.some((p) => matches(p, q)),
     );
   }, [looks, piece, q]);
 
@@ -40,7 +44,7 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
     <main>
       <div className="h">
         <span>
-          Outfits <span className="g">{shown.length === looks.length ? looks.length : `${shown.length} of ${looks.length}`}</span>
+          Outfit library <span className="g">{shown.length === looks.length ? looks.length : `${shown.length} of ${looks.length}`}</span>
         </span>
         <Link href="/outfits/new">New outfit</Link>
       </div>
@@ -88,10 +92,12 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
           {shown.map((o) => (
             <Link key={o.id} href={`/outfits/${o.id}`}>
               <Cover all pieces={o.pieces} empty="No pieces" />
-              <div className="row">
-                <span>{o.name}</span>
-                <span className="g">{o.pieces.length}</span>
-              </div>
+              {o.days.length > 0 && (
+                <div className="days g">
+                  {o.days.slice(0, 3).map(when).join(", ")}
+                  {o.days.length > 3 && ` +${o.days.length - 3}`}
+                </div>
+              )}
             </Link>
           ))}
           {!piece && !q.length && (

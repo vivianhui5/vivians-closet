@@ -9,8 +9,10 @@ export default function Sheet({
   onClose,
   children,
   narrow = false,
+  wide = false,
 }: {
   narrow?: boolean;
+  wide?: boolean;
   title: React.ReactNode;
   tools?: React.ReactNode;
   onClose: () => void;
@@ -28,7 +30,7 @@ export default function Sheet({
 
   return (
     <div className="sheet-bg" onClick={onClose}>
-      <div className={`sheet${narrow ? " narrow" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div className={`sheet${narrow ? " narrow" : ""}${wide ? " wide" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <div className="h">
           <span>{title}</span>
           <span className="tools">

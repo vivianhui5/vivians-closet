@@ -198,6 +198,20 @@ export default function ReviewList({
                           }}
                         />
                       </label>
+                      <label className="field color">
+                          <span className="g">Colour</span>
+                          <input
+                            defaultValue={p.color}
+                            aria-label="Colour"
+                            placeholder="Colour"
+                            maxLength={30}
+                            onBlur={(e) => {
+                              const v = e.target.value.trim();
+                              if (v !== p.color) save(p, { color: v });
+                            }}
+                            onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+                          />
+                        </label>
                       {naming === p.id ? (
                         <label className="field">
                           <input

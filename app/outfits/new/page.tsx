@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 export default async function NewOutfit({
   searchParams,
 }: {
-  searchParams: Promise<{ event?: string; suitcase?: string }>;
+  searchParams: Promise<{ event?: string; suitcase?: string; day?: string }>;
 }) {
-  const { event, suitcase } = await searchParams;
-  return <OutfitBuilder {...await loadBuilder({ eventId: event, suitcaseId: suitcase })} />;
+  const { event, suitcase, day } = await searchParams;
+  return <OutfitBuilder {...await loadBuilder({ eventId: event, suitcaseId: suitcase, planDate: day })} />;
 }

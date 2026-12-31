@@ -15,7 +15,11 @@ export default function OutfitBuilder({
   outfit,
   event,
   suitcase,
+  planDate,
+  onDone,
 }: {
+  planDate?: string;
+  onDone?: () => void; // set when shown in a modal: called after saving or deleting, instead of navigating
   pieces: Piece[];
   categories: string[];
   outfit?: Outfit;
@@ -25,14 +29,19 @@ export default function OutfitBuilder({
   const router = useRouter();
   const byId = useMemo(() => new Map(pieces.map((p) => [p.id, p])), [pieces]);
   const [chosen, setChosen] = useState<string[]>(outfit?.pieceIds.filter((id) => byId.has(id)) ?? []);
-  const [name, setName] = useState(outfit?.name ?? (event ? event.label.split(" · ")[0] : ""));
   const IN_SUITCASE = "In suitcase";
   const packable = suitcase ? pieces.filter((p) => suitcase.pieceIds.includes(p.id)) : [];
   const [filter, setFilter] = useState<string>(packable.length ? IN_SUITCASE : "All");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const back = event ? `/calendar?week=${weekStart(event.date)}` : suitcase ? `/packing/${suitcase.id}` : "/outfits";
+  const back = event
+    ? `/calendar${event.date ? `?week=${weekStart(event.date)}` : ""}`
+    : planDate !== undefined
+      ? `/calendar${planDate ? `?week=${weekStart(planDate)}` : ""}`
+      : suitcase
+        ? `/packing/${suitcase.id}`
+        : "/outfits";
   const shown =
     filter === "All" ? pieces : filter === IN_SUITCASE ? packable : pieces.filter((p) => p.category === filter);
   const selected = chosen.map((id) => byId.get(id)!).filter(Boolean);
@@ -46,40 +55,45 @@ export default function OutfitBuilder({
     const res = await fetch(outfit ? `/api/outfits/${outfit.id}` : "/api/outfits", {
       method: outfit ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, pieceIds: chosen, eventId: event?.id, suitcaseId: outfit ? undefined : suitcase?.id }),
+      body: JSON.stringify({
+        pieceIds: chosen,
+        eventId: event?.id,
+        suitcaseId: outfit ? undefined : suitcase?.id,
+        planDate: outfit ? undefined : planDate,
+      }),
     });
     if (!res.ok) {
       setError((await res.json()).error || "Couldn't save.");
       return setSaving(false);
     }
-    router.push(back);
     router.refresh();
+    if (onDone) onDone();
+    else router.push(back);
   };
 
   const remove = async () => {
-    if (!outfit || !confirm(`Delete "${outfit.name}"? It will also come off any calendar events.`)) return;
+    if (!outfit || !confirm("Delete this outfit? It will also come off the calendar and out of suitcases.")) return;
     await fetch(`/api/outfits/${outfit.id}`, { method: "DELETE" });
-    router.push("/outfits");
     router.refresh();
+    if (onDone) onDone();
+    else router.push("/outfits");
   };
 
-  return (
-    <main>
-      <div className="h">
-        <span>
-          <Link href={back} className="g">
-            ← {event ? "Calendar" : suitcase ? suitcase.name : "Outfits"}
-          </Link>
-        </span>
-        {event && <span className="g">For {event.label}</span>}
-      </div>
+  const header = (
+    <div className="h">
+      <span>
+        <Link href={back} className="g">
+          ← {event || planDate !== undefined ? "Calendar" : suitcase ? suitcase.name : "Outfit library"}
+        </Link>
+      </span>
+      {event && <span className="g">For {event.label}</span>}
+    </div>
+  );
 
+  const body = (
       <div className="builder">
         <aside>
           <Cover all pieces={selected} empty="Pick pieces from your closet" />
-          <label className="field big">
-            <input value={name} placeholder="Name this outfit" onChange={(e) => setName(e.target.value)} maxLength={60} />
-          </label>
           {selected.length > 0 && (
             <ul className="plist">
               {selected.map((p) => (
@@ -95,7 +109,7 @@ export default function OutfitBuilder({
           )}
           {error && <p className="err">{error}</p>}
           <button className="btn" onClick={save} disabled={saving || !chosen.length}>
-            {saving ? "Saving" : outfit ? "Save outfit" : event ? "Save and wear" : "Save outfit"}
+            {saving ? "Saving" : outfit ? "Save outfit" : event || planDate ? "Save and wear" : "Save outfit"}
           </button>
           {outfit && (
             <button className="g link del" onClick={remove}>
@@ -136,6 +150,13 @@ export default function OutfitBuilder({
           )}
         </section>
       </div>
+  );
+
+  if (onDone) return body;
+  return (
+    <main>
+      {header}
+      {body}
     </main>
   );
 }

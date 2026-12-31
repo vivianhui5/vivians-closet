@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { events, isDate, isTime, outfits, type CalEvent } from "@/lib/plans";
+import { events, isDate, outfits, type CalEvent } from "@/lib/plans";
 
 export const runtime = "nodejs";
 type Ctx = { params: Promise<{ id: string }> };
@@ -8,14 +8,13 @@ export async function PATCH(req: Request, { params }: Ctx) {
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   const patch: Partial<CalEvent> = {};
-  if (typeof body.title === "string" && body.title.trim()) patch.title = body.title.trim().slice(0, 60);
-  if (body.time !== undefined) {
-    if (!isTime(body.time)) return NextResponse.json({ error: "Bad time." }, { status: 400 });
-    patch.time = body.time;
-  }
+  if (typeof body.title === "string") patch.title = body.title.trim().slice(0, 60);
   if (body.date !== undefined) {
-    if (!isDate(body.date)) return NextResponse.json({ error: "Bad date." }, { status: 400 });
+    if (body.date !== "" && !isDate(body.date)) return NextResponse.json({ error: "Bad date." }, { status: 400 });
     patch.date = body.date;
+    // Moving to another day puts it last there.
+    const same = (await events.list()).filter((e) => e.date === body.date && e.id !== id);
+    patch.order = same.reduce((m, e) => Math.max(m, e.order ?? 0), -1) + 1;
   }
   if (body.outfitId !== undefined) {
     if (body.outfitId !== null && !(await outfits.get(body.outfitId)))

@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Outfit, Suitcase } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
 import Cover from "../../cover";
 import PieceImage from "../../piece-image";
+import OutfitModal from "../../outfit-modal";
 import Sheet from "../../sheet";
 
 type Look = Outfit & { pieces: Piece[] };
@@ -24,8 +25,10 @@ export default function SuitcaseView({
 }) {
   const router = useRouter();
   const [s, setS] = useState(suitcase);
+  useEffect(() => setS(suitcase), [suitcase]); // pick up outfits made in the modal
   const [picking, setPicking] = useState<"outfits" | "pieces" | null>(null);
   const [error, setError] = useState("");
+  const [building, setBuilding] = useState<{ outfit?: Outfit } | null>(null);
 
   const save = async (patch: Partial<Suitcase>) => {
     const before = s;
@@ -45,7 +48,7 @@ export default function SuitcaseView({
     save({ [key]: s[key].includes(id) ? s[key].filter((x) => x !== id) : [...s[key], id] });
 
   const remove = async () => {
-    if (!confirm(`Delete the suitcase "${s.name}"? Its outfits stay in Outfits.`)) return;
+    if (!confirm(`Delete the suitcase "${s.name}"? Its outfits stay in your outfit library.`)) return;
     await fetch(`/api/suitcases/${s.id}`, { method: "DELETE" });
     router.push("/packing");
     router.refresh();
@@ -60,7 +63,7 @@ export default function SuitcaseView({
     for (const o of looks)
       for (const p of o.pieces) {
         const r = rows.get(p.id) ?? { piece: p, outfits: [], extra: false };
-        r.outfits.push(o.name);
+        r.outfits.push(s.labels?.[o.id] || "Outfit");
         rows.set(p.id, r);
       }
     for (const id of s.pieceIds) {
@@ -72,7 +75,7 @@ export default function SuitcaseView({
     }
     const order = (c: string) => (categories.indexOf(c) + 1 || 99);
     return [...rows.values()].sort((a, b) => order(a.piece.category) - order(b.piece.category));
-  }, [looks, s.pieceIds, byPiece, categories]);
+  }, [looks, s.pieceIds, s.labels, byPiece, categories]);
 
   const inOutfits = new Set(looks.flatMap((o) => o.pieces.map((p) => p.id)));
 
@@ -115,7 +118,7 @@ export default function SuitcaseView({
           <button className="g link" onClick={() => setPicking("outfits")}>
             Add outfits
           </button>
-          <Link href={`/outfits/new?suitcase=${s.id}`}>Create outfit</Link>
+          <button onClick={() => setBuilding({})}>Create outfit</button>
         </span>
       </div>
       {looks.length === 0 ? (
@@ -126,11 +129,23 @@ export default function SuitcaseView({
         <div className="tiles small">
           {looks.map((o) => (
             <div key={o.id}>
-              <Link href={`/outfits/${o.id}?suitcase=${s.id}`}>
+              <button className="tile" onClick={() => setBuilding({ outfit: o })} aria-label="Edit outfit">
                 <Cover all pieces={o.pieces} empty="No pieces" />
-              </Link>
+              </button>
               <div className="row">
-                <span>{o.name}</span>
+                <label className="field label">
+                  <input
+                    defaultValue={s.labels?.[o.id] ?? ""}
+                    placeholder="Label"
+                    aria-label="Label"
+                    maxLength={60}
+                    onBlur={(e) => {
+                      const v = e.target.value.trim();
+                      if (v !== (s.labels?.[o.id] ?? "")) save({ labels: { ...s.labels, [o.id]: v } });
+                    }}
+                    onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+                  />
+                </label>
                 <button className="g link" onClick={() => toggle("outfitIds", o.id)}>
                   Take out
                 </button>
@@ -163,7 +178,13 @@ export default function SuitcaseView({
                   </button>
                 )}
               </div>
-              <div className="g">{names.length ? names.join(", ") : "Extra"}</div>
+              <div className="g">
+                {names.length
+                  ? names.every((n) => n === "Outfit")
+                    ? names.length === 1 ? "In an outfit" : `In ${names.length} outfits`
+                    : [...new Set(names.filter((n) => n !== "Outfit"))].join(", ")
+                  : "Extra"}
+              </div>
             </div>
           ))}
         </div>
@@ -173,7 +194,16 @@ export default function SuitcaseView({
         <Sheet title="Add outfits" onClose={() => setPicking(null)}>
           {outfits.length === 0 ? (
             <p className="g">
-              No outfits yet. <Link href={`/outfits/new?suitcase=${s.id}`} className="u">Create one</Link>
+              No outfits yet.{" "}
+              <button
+                className="u"
+                onClick={() => {
+                  setPicking(null);
+                  setBuilding({});
+                }}
+              >
+                Create one
+              </button>
             </p>
           ) : (
             <div className="tiles small">
@@ -182,16 +212,28 @@ export default function SuitcaseView({
                 return (
                   <button key={o.id} className={`tile${on ? " cur" : ""}`} onClick={() => toggle("outfitIds", o.id)}>
                     <Cover all pieces={o.pieces} empty="No pieces" />
-                    <div className="row">
-                      <span>{o.name}</span>
-                      {on && <span className="g">In suitcase</span>}
-                    </div>
+                    {on && (
+                      <div className="row">
+                        <span className="g">In suitcase</span>
+                      </div>
+                    )}
                   </button>
                 );
               })}
             </div>
           )}
         </Sheet>
+      )}
+
+      {building && (
+        <OutfitModal
+          title={building.outfit ? "Edit outfit" : `New outfit · ${s.name}`}
+          onClose={() => setBuilding(null)}
+          pieces={closet}
+          categories={categories}
+          outfit={building.outfit}
+          suitcase={{ id: s.id, name: s.name, pieceIds: s.pieceIds }}
+        />
       )}
 
       {picking === "pieces" && (

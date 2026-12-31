@@ -26,7 +26,7 @@ export default async function StatsPage() {
 
   const worn = new Map<string, Set<string>>(); // piece id -> days worn
   for (const e of evs) {
-    if (e.date > today || !e.outfitId) continue;
+    if (!e.date || e.date > today || !e.outfitId) continue; // skip the unplanned bank
     for (const id of fitById.get(e.outfitId)?.pieceIds ?? []) {
       if (!worn.has(id)) worn.set(id, new Set());
       worn.get(id)!.add(e.date);
