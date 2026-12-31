@@ -65,20 +65,15 @@ export function useDensity(storageKey: string) {
   return { density, choose };
 }
 
+// Tall thin bars, shaped like the clothing tiles: more bars = smaller tiles.
 function GridIcon({ n }: { n: number }) {
-  const gap = 1.5;
-  const cell = (14 - gap * (n - 1)) / n;
+  const w = 4 + n * 3.2;
+  const gap = 1.6;
+  const bar = (w - gap * (n - 1)) / n;
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-      {Array.from({ length: n * n }, (_, i) => (
-        <rect
-          key={i}
-          x={(i % n) * (cell + gap)}
-          y={Math.floor(i / n) * (cell + gap)}
-          width={cell}
-          height={cell}
-          fill="currentColor"
-        />
+    <svg width={w} height="15" viewBox={`0 0 ${w} 15`} aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => (
+        <rect key={i} x={i * (bar + gap)} y="0" width={bar} height="15" fill="currentColor" />
       ))}
     </svg>
   );

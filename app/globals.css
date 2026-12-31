@@ -311,7 +311,7 @@ button.drop { width: 100%; }
 .h .tools button.g { color: var(--grey); }
 .h .tools button.g:hover { color: var(--ink); }
 /* closet page density (icon picker) */
-.sizes.icons { gap: 12px; align-items: center; align-self: center; }
+.sizes.icons { gap: 14px; align-items: center; align-self: center; }
 .sizes.icons button { display: flex; padding: 2px; }
 .sizes.icons button.on { text-decoration: none; }
 .tiles.closet.per-3 { grid-template-columns: repeat(3, 1fr); gap: 40px 20px; }
