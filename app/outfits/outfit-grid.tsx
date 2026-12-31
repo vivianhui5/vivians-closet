@@ -7,11 +7,22 @@ import type { Outfit } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
 import Cover from "../cover";
 import PieceImage from "../piece-image";
+import Sheet from "../sheet";
+import { iso, weekStart } from "@/lib/dates";
 
 type Look = Outfit & { pieces: Piece[]; days: { date: string; label: string }[] };
 
 const when = (d: { date: string; label: string }) =>
   `${fmt(d.date, { month: "short", day: "numeric" })}${d.label ? ` · ${d.label}` : ""}`;
+
+// "Worn 3 times · 1 planned", counting today as worn.
+const wornTitle = (days: { date: string }[]) => {
+  const today = iso(new Date());
+  const worn = days.filter((d) => d.date <= today).length;
+  const planned = days.length - worn;
+  const w = worn === 0 ? "Not worn yet" : `Worn ${worn === 1 ? "once" : `${worn} times`}`;
+  return planned ? `${w} · ${planned} planned` : w;
+};
 
 const words = (s: string) => s.toLowerCase().split(/\s+/).filter(Boolean);
 const matches = (p: Piece, q: string[]) =>
@@ -21,6 +32,7 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
   const [text, setText] = useState("");
   const [piece, setPiece] = useState<Piece | undefined>(pieces.find((p) => p.id === initialPiece));
   const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState<Look | null>(null);
 
   const q = words(text);
   const suggestions = q.length ? pieces.filter((p) => matches(p, q)).slice(0, 6) : [];
@@ -90,7 +102,7 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
       ) : (
         <div className="tiles">
           {shown.map((o) => (
-            <Link key={o.id} href={`/outfits/${o.id}`}>
+            <button key={o.id} className="tile" onClick={() => setViewing(o)}>
               <Cover all pieces={o.pieces} empty="No pieces" />
               {o.days.length > 0 && (
                 <div className="days g">
@@ -98,7 +110,7 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
                   {o.days.length > 3 && ` +${o.days.length - 3}`}
                 </div>
               )}
-            </Link>
+            </button>
           ))}
           {!piece && !q.length && (
             <Link href="/outfits/new">
@@ -106,6 +118,44 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
             </Link>
           )}
         </div>
+      )}
+
+      {viewing && (
+        <Sheet
+          title={wornTitle(viewing.days)}
+          tools={
+            <Link href={`/outfits/${viewing.id}`} className="g link">
+              Edit outfit
+            </Link>
+          }
+          onClose={() => setViewing(null)}
+        >
+          <div className="look-view">
+            <Cover all pieces={viewing.pieces} empty="No pieces" />
+            <div>
+              {viewing.days.length > 0 && (
+                <ul className="worn">
+                  {viewing.days.map((d, i) => (
+                    <li key={i}>
+                      <Link href={`/calendar?week=${weekStart(d.date)}`}>
+                        {fmt(d.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}
+                      </Link>
+                      <span className="g">{d.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <ul className="plist">
+                {viewing.pieces.map((p) => (
+                  <li key={p.id}>
+                    <PieceImage piece={p} />
+                    <span>{p.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Sheet>
       )}
     </main>
   );

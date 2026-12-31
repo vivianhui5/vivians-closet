@@ -264,3 +264,10 @@ button.drop { width: 100%; }
 .place-list button { text-align: left; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .place-list button:hover { background: #faf9f7; }
 .place-list .g { font-size: 12px; }
+/* outfit library: one outfit */
+.look-view { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; }
+.worn { list-style: none; margin-bottom: 28px; }
+.worn li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+.worn li:last-child { border-bottom: 1px solid var(--line); }
+.worn a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .look-view { grid-template-columns: 1fr; gap: 24px; } .look-view > .cover { max-width: 260px; } }
