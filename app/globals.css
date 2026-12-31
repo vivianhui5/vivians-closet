@@ -306,3 +306,7 @@ button.drop { width: 100%; }
   .picker.size-50 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .picker.size-100 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+.rename { display: flex; align-items: baseline; gap: 14px; }
+.rename .field { width: 220px; }
+.h .tools button.g { color: var(--grey); }
+.h .tools button.g:hover { color: var(--ink); }

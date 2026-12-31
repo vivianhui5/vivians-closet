@@ -28,11 +28,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </div>
         <div>
           <CategoryItems
-            title={
-              <>
-                {category} <span className="g">{pieces.length}</span>
-              </>
-            }
+            category={category}
             pieces={pieces}
             categories={categories}
           />

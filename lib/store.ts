@@ -28,6 +28,10 @@ export const getPiece = pieces.get;
 export const addPiece = pieces.put;
 export const updatePiece = (id: string, patch: Partial<Omit<Piece, "id">>) => pieces.update(id, patch);
 
+// Move every piece (in the closet or waiting for review) from one category name to another.
+export const renameCategoryOnPieces = (from: string, to: string) =>
+  pieces.updateAll((p) => (p.category === from ? { ...p, category: to } : p));
+
 export async function deletePiece(id: string) {
   const piece = await pieces.get(id);
   if (!piece) return undefined;
