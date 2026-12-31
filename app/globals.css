@@ -4,6 +4,9 @@
   --ink: #111111;
   --grey: #8a8a8a;
   --line: #e7e6e3;
+  --blue: #2c4a7c;
+  --blue-soft: #edf1f7;
+  --blue-mid: #dfe6f1;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -325,3 +328,40 @@ button.drop { width: 100%; }
   .tiles.closet.per-6 { grid-template-columns: repeat(3, 1fr); }
   .tiles.closet.per-8 { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* blue accent: a muted French blue on top of the black, white and warm grey */
+.nav .logo { color: var(--blue); }
+.nav .links a:hover { color: var(--blue); }
+.nav .links a.on { color: var(--blue); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.u, a.u, button.u { color: var(--blue); }
+.link:hover { color: var(--blue); }
+.tiles a:hover .row span:first-child, button.tile:hover .row span:first-child { color: var(--blue); }
+.tiles .tile .empty, .cover .empty { color: var(--blue); opacity: .75; }
+.btn { background: var(--blue); }
+.btn:hover { background: #233d68; }
+.h .tools button:not(.g):hover { color: var(--blue); }
+.h .tools button.g:hover { color: var(--blue); }
+.sizes button:hover, .sizes button.on { color: var(--blue); }
+.filters button.on, .filters button:hover { color: var(--blue); }
+.cat .list a.on, .cat .list a:hover { color: var(--blue); }
+.cat .list .back { color: var(--blue); }
+.field:hover, .field:focus-within { border-color: var(--blue); }
+.card .redo textarea:focus { border-color: var(--blue); }
+.csel-list li.act { background: var(--blue-soft); }
+.csel-list li.cur { color: var(--blue); }
+.csel-list li.cur::after { background: var(--blue); }
+.card .bar::after { background: var(--blue); }
+.card .actions .add { color: var(--blue); }
+.picker button.sel .ph { outline-color: var(--blue); }
+.picker .num { background: var(--blue); }
+.tiles .tile.cur .cover { outline-color: var(--blue); }
+.chip { border-bottom-color: var(--blue); }
+.sec-h { color: var(--blue); }
+.day .d { background: var(--blue-soft); }
+.day.today .d { background: var(--blue-mid); border-bottom-color: var(--blue); }
+.day.over, .bank.over { background: #f5f7fb; }
+.drop-line { background: var(--blue); }
+.wx svg { color: var(--blue); }
+.arr:focus-visible { outline-color: var(--blue); }
+main.dropping { outline-color: var(--blue); }
+.place-list button:hover { background: var(--blue-soft); }
