@@ -33,9 +33,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             categories={categories}
           />
           {pieces.length === 0 && (
-            <p className="g">
-              Nothing here yet. <Link href="/" className="u">Upload photos</Link>
-            </p>
+            <p className="g">Nothing here yet.</p>
           )}
         </div>
       </div>

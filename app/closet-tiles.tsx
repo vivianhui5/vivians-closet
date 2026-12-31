@@ -111,8 +111,8 @@ export default function ClosetTiles({
           Closet <span className="g">{total}</span>
         </span>
         <span className="tools">
-          <DensityPicker density={density} choose={choose} />
           <button onClick={upload.pick}>Upload photos</button>
+          <DensityPicker density={density} choose={choose} />
         </span>
       </div>
 
@@ -126,22 +126,14 @@ export default function ClosetTiles({
       <div className={`tiles closet per-${density}`}>
         {order.map((c) => {
           const { cover, count } = byCat[c] ?? { cover: [], count: 0 };
-          const row = (
-            <div className="row">
-              <span>{c}</span>
-              <span className="g">{count}</span>
-            </div>
-          );
-          return count ? (
+          return (
             <Link key={c} href={`/closet/${slug(c)}`}>
-              <Cover pieces={cover} />
-              {row}
+              <Cover pieces={cover} empty="Empty" />
+              <div className="row">
+                <span>{c}</span>
+                <span className="g">{count}</span>
+              </div>
             </Link>
-          ) : (
-            <button key={c} className="tile" onClick={upload.pick}>
-              <Cover pieces={cover} />
-              {row}
-            </button>
           );
         })}
         {(adding ? (
