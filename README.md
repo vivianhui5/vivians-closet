@@ -1,11 +1,10 @@
 # Vivian's Closet
 
-a virtual closet, easy upload of photos --> AI cleans it into a simple front view, plan outfits on a calendar, pack suitcases for traveling outfits
-
+my virtual closet :) 
 <table>
   <tr>
-    <td width="33%" valign="top">snap a photo, AI cleans it up<br><img src="docs/before-after.jpg" alt="before and after"></td>
-    <td width="33%" valign="top">my virtual closet<br><img src="docs/closet.jpg" alt="closet"></td>
+    <td width="33%" valign="top">take a photo and AI cleans it up<br><img src="docs/before-after.jpg" alt="before and after"></td>
+    <td width="33%" valign="top">see all the clothes i own<br><img src="docs/closet.jpg" alt="closet"></td>
     <td width="33%" valign="top">draggable weekly outfit planning<br><img src="docs/calendar.jpg" alt="calendar"></td>
   </tr>
   <tr>
