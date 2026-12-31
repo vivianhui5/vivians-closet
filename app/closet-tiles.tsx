@@ -107,11 +107,11 @@ export default function ClosetTiles({
     >
       {upload.picker}
       <div className="h">
-        <span>
+        <span className="title">
           Closet <span className="g">{total}</span>
         </span>
         <span className="tools">
-          <button onClick={upload.pick}>Upload photos</button>
+          <button className="u-btn" onClick={upload.pick}>Upload photos</button>
           <DensityPicker density={density} choose={choose} />
         </span>
       </div>

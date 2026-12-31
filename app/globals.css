@@ -371,3 +371,27 @@ main.dropping { outline-color: var(--blue); }
 .tiles .tile .empty, .cover .empty { opacity: 1; }
 .nav .logo { display: inline-flex; align-items: center; }
 .nav .logo .heart { margin-left: 4px; position: relative; top: -1px; }
+
+/* readability: slightly larger text, darker grey, light page titles. The calendar keeps its compact headers. */
+:root { --grey: #6e6e6e; }
+body { font-size: 14px; line-height: 1.5; }
+.h .title { font-size: 24px; font-weight: 300; line-height: 1.2; letter-spacing: -.005em; }
+.h .title .g { font-size: 15px; font-weight: 400; margin-left: 2px; }
+.h { margin-bottom: 28px; }
+.h .tools button.u-btn { color: var(--blue); }
+.h .tools button.u-btn:hover { color: #34579c; }
+.tiles .row { margin-top: 11px; }
+.items .nm { margin-top: 11px; }
+.cat .list a { padding: 4px 0; }
+.cat .list .back { font-size: 13px; }
+.cover .empty, .tiles .tile .empty { font-weight: 400; }
+.tiles.closet a .cover .empty { color: var(--grey); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.tiles.closet.per-8 { font-size: 13px; }
+.tiles.closet.per-8 a .empty { font-size: 11px; }
+.items.size-20 .nm, .picker.size-20 .nm, .arr .row { font-size: 13px; }
+.day .d, .day .add, .entry .label { font-size: 13px; }
+.entry .nm { color: #8a8a8a; }
+.day .d .g, .day.past .d .dn { color: #8a8a8a; }
+@media (max-width: 760px) {
+  .h .title { font-size: 21px; }
+}

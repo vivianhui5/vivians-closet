@@ -60,7 +60,7 @@ export default async function StatsPage() {
   return (
     <main>
       <div className="h">
-        <span>Stats</span>
+        <span className="title">Stats</span>
       </div>
       <p className="g lede">
         {closet.length} pieces · {wornLately} worn in the last {RECENT} days

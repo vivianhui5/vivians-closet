@@ -14,7 +14,7 @@ export default async function PackingPage() {
   return (
     <main>
       <div className="h">
-        <span>
+        <span className="title">
           Packing <span className="g">{list.length}</span>
         </span>
       </div>

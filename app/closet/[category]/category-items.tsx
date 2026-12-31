@@ -67,7 +67,7 @@ export default function CategoryItems({
           </span>
         ) : (
           <span className="tools">
-            <span>
+            <span className="title">
               {category} <span className="g">{pieces.length}</span>
             </span>
             <button className="g link" onClick={() => setRenaming(true)}>

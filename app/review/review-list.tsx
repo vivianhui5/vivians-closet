@@ -120,7 +120,7 @@ export default function ReviewList({
     >
       {upload.picker}
       <div className="h">
-        <span>
+        <span className="title">
           To review <span className="g">{ready.length}</span>
           {(processing.length > 0 || uploading) && (
             <span className="g">
