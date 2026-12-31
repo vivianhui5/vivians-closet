@@ -1,5 +1,3 @@
-# Vivian's Closet
-
 my virtual closet :) 
 <table>
   <tr>
