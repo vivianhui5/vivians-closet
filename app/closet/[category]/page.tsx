@@ -20,7 +20,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <Link href="/" className="back">
             ← Closet
           </Link>
-          {categories.map((c) => (
+          {[...categories].sort((x, y) => x.localeCompare(y, undefined, { sensitivity: "base" })).map((c) => (
             <Link key={c} href={`/closet/${slug(c)}`} className={c === category ? "on" : ""}>
               {c}
             </Link>
