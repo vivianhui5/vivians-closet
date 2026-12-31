@@ -8,6 +8,7 @@ import type { Piece } from "@/lib/store";
 import Cover from "./cover";
 import Sheet from "./sheet";
 import { hasFiles, useUpload } from "./use-upload";
+import { DensityPicker, useDensity } from "./tile-size";
 
 type ByCat = Record<string, { cover: Piece[]; count: number }>;
 
@@ -35,6 +36,7 @@ export default function ClosetTiles({
 }) {
   const router = useRouter();
   const upload = useUpload();
+  const { density, choose } = useDensity("closet-density");
   const [over, setOver] = useState(false);
 
   // While photos are being polished, check back so "To review" appears when they're done.
@@ -109,6 +111,7 @@ export default function ClosetTiles({
           Closet <span className="g">{total}</span>
         </span>
         <span className="tools">
+          <DensityPicker density={density} choose={choose} />
           <button onClick={upload.pick}>Upload photos</button>
         </span>
       </div>
@@ -120,7 +123,7 @@ export default function ClosetTiles({
         </div>
       )}
 
-      <div className="tiles closet">
+      <div className={`tiles closet per-${density}`}>
         {order.map((c) => {
           const { cover, count } = byCat[c] ?? { cover: [], count: 0 };
           const row = (
