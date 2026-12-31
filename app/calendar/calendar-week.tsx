@@ -10,6 +10,7 @@ import type { Piece } from "@/lib/store";
 import Cover from "../cover";
 import OutfitModal from "../outfit-modal";
 import Sheet from "../sheet";
+import { PlacePicker, Weather, usePlace, useWeather } from "./weather";
 
 type Look = Outfit & { pieces: Piece[] };
 const BANK = ""; // entries with no day sit in the unplanned bank
@@ -60,6 +61,8 @@ export default function CalendarWeek({
   const [error, setError] = useState("");
 
   const looks = new Map(outfits.map((o) => [o.id, o]));
+  const where = usePlace();
+  const weather = useWeather(where.place, start);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const listFor = (key: string) => entries.filter((e) => e.date === key).sort(byOrder);
 
@@ -152,7 +155,10 @@ export default function CalendarWeek({
   return (
     <main className={dragging ? "is-dragging" : ""}>
       <div className="h">
-        <span>{range(start)}</span>
+        <span className="tools">
+          <span>{range(start)}</span>
+          <PlacePicker {...where} />
+        </span>
         <span className="tools">
           <Link className="g link" href={`/calendar?week=${addDays(start, -7)}`}>
             Previous
@@ -181,10 +187,11 @@ export default function CalendarWeek({
               onDrop={drop(d)}
             >
               <div className="d">
-                <span>
+                <span className="dn">
                   {fmt(d, { weekday: "short" })} {fmt(d, { day: "numeric" })}
                 </span>
                 {d === today && <span className="g">Today</span>}
+                <Weather w={weather[d]} />
               </div>
               {listFor(d).map((ev) => (
                 <div key={ev.id}>
