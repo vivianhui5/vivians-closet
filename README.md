@@ -22,7 +22,7 @@ Open http://localhost:3000 and log in (password: `password`, or whatever `APP_PA
 | `APP_PASSWORD` | Login password, `password` by default |
 | `GEMINI_IMAGE_MODEL` | `gemini-nano-banana-3` by default; `gemini-3-pro-image` for higher quality |
 | `DATA_DIR` | Local only: where photos and data are kept, `./data` by default |
-| `BLOB_READ_WRITE_TOKEN` | Set automatically on Vercel when you connect a Blob store: photos go there |
+| `BLOB_STORE_ID` | Set automatically on Vercel when you connect a private Blob store: photos go there (`BLOB_READ_WRITE_TOKEN` works too) |
 | `DATABASE_URL` | Set automatically on Vercel when you connect Neon: closet data goes there |
 
 Without the last two, everything is kept in `data/` on your computer.
@@ -30,12 +30,12 @@ Without the last two, everything is kept in `data/` on your computer.
 ## Deploy on Vercel (free)
 
 1. vercel.com → **Add New → Project** → import this GitHub repo → **Deploy** (Hobby plan).
-2. In the project: **Storage → Create → Blob** → connect it to the project.
+2. In the project: **Storage → Create → Blob**, access **Private** → connect it to the project.
 3. **Storage → Create → Neon (Postgres)**, free plan → connect it to the project.
 4. **Settings → Environment Variables:** add `GEMINI_API_KEY` and `APP_PASSWORD`.
 5. **Deployments → Redeploy** so it picks up the new settings.
 
-Every push to `main` redeploys. Free limits that matter: 1 GB of photos (~0.4 MB per piece, so ~2,500 pieces) and 10 GB of photo viewing a month. Photos are stored at long random URLs, so they're unlisted rather than password-protected.
+Every push to `main` redeploys. Free limits that matter: 1 GB of photos (~0.4 MB per piece, so ~2,500 pieces) and 10 GB of photo viewing a month. Photos are private: they're only served through the app, behind the login.
 
 ## Where things live
 
