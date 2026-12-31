@@ -1,6 +1,5 @@
 "use client";
 
-import type { Outfit } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
 import OutfitBuilder from "./outfits/outfit-builder";
 import Sheet from "./sheet";
@@ -15,7 +14,6 @@ export default function OutfitModal({
   onClose: () => void;
   pieces: Piece[];
   categories: string[];
-  outfit?: Outfit;
   event?: { id: string; date: string; label: string };
   suitcase?: { id: string; name: string; pieceIds: string[] };
   planDate?: string;

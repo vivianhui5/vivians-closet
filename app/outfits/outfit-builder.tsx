@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { Outfit } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
 import Cover from "../cover";
 import PieceImage from "../piece-image";
@@ -12,7 +11,6 @@ import { SizePicker, useTileSize } from "../tile-size";
 export default function OutfitBuilder({
   pieces,
   categories,
-  outfit,
   event,
   suitcase,
   planDate,
@@ -26,13 +24,12 @@ export default function OutfitBuilder({
   onDone: () => void; // called after saving or deleting
   pieces: Piece[];
   categories: string[];
-  outfit?: Outfit;
   event?: { id: string; date: string; label: string };
   suitcase?: { id: string; name: string; pieceIds: string[] };
 }) {
   const router = useRouter();
   const byId = useMemo(() => new Map(pieces.map((p) => [p.id, p])), [pieces]);
-  const [chosen, setChosen] = useState<string[]>((outfit?.pieceIds ?? start ?? []).filter((id) => byId.has(id)));
+  const [chosen, setChosen] = useState<string[]>((start ?? []).filter((id) => byId.has(id)));
   const IN_SUITCASE = "In suitcase";
   const packable = suitcase ? pieces.filter((p) => suitcase.pieceIds.includes(p.id)) : [];
   const [filter, setFilter] = useState<string>(packable.length ? IN_SUITCASE : "All");
@@ -50,28 +47,21 @@ export default function OutfitBuilder({
   const save = async () => {
     setSaving(true);
     setError("");
-    const res = await fetch(outfit ? `/api/outfits/${outfit.id}` : "/api/outfits", {
-      method: outfit ? "PATCH" : "POST",
+    const res = await fetch("/api/outfits", {
+      method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         pieceIds: chosen,
         eventId: event?.id,
-        suitcaseId: outfit ? undefined : suitcase?.id,
-        planDate: outfit ? undefined : planDate,
-        replaceId: outfit ? undefined : replaceId,
+        suitcaseId: suitcase?.id,
+        planDate,
+        replaceId,
       }),
     });
     if (!res.ok) {
       setError((await res.json().catch(() => ({}))).error || `Couldn't save (error ${res.status}).`);
       return setSaving(false);
     }
-    router.refresh();
-    onDone();
-  };
-
-  const remove = async () => {
-    if (!outfit || !confirm("Delete this outfit? It will also come off the calendar and out of suitcases.")) return;
-    await fetch(`/api/outfits/${outfit.id}`, { method: "DELETE" });
     router.refresh();
     onDone();
   };
@@ -95,13 +85,8 @@ export default function OutfitBuilder({
           )}
           {error && <p className="err">{error}</p>}
           <button className="btn" onClick={save} disabled={saving || !chosen.length}>
-            {saving ? "Saving" : outfit ? "Save outfit" : event || planDate ? "Save and wear" : "Save outfit"}
+            {saving ? "Saving" : event || planDate ? "Save and wear" : "Save outfit"}
           </button>
-          {outfit && (
-            <button className="g link del" onClick={remove}>
-              Delete outfit
-            </button>
-          )}
         </aside>
 
         <section>
