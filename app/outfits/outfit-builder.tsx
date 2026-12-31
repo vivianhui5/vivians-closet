@@ -7,6 +7,7 @@ import type { Outfit } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
 import Cover from "../cover";
 import PieceImage from "../piece-image";
+import { SizePicker, useTileSize } from "../tile-size";
 
 export default function OutfitBuilder({
   pieces,
@@ -32,6 +33,7 @@ export default function OutfitBuilder({
   const packable = suitcase ? pieces.filter((p) => suitcase.pieceIds.includes(p.id)) : [];
   const [filter, setFilter] = useState<string>(packable.length ? IN_SUITCASE : "All");
   const [saving, setSaving] = useState(false);
+  const tiles = useTileSize("builder-tile-size");
   const [error, setError] = useState("");
 
   const shown =
@@ -98,7 +100,8 @@ export default function OutfitBuilder({
         </aside>
 
         <section>
-          <div className="filters">
+          <div className="builder-bar">
+            <div className="filters">
             {[...(packable.length ? [IN_SUITCASE] : []), "All", ...categories].map((c) => {
               const n = c === "All" ? pieces.length : c === IN_SUITCASE ? packable.length : pieces.filter((p) => p.category === c).length;
               if (!n && c !== "All") return null;
@@ -109,19 +112,28 @@ export default function OutfitBuilder({
               );
             })}
           </div>
+            <SizePicker size={tiles.size} choose={tiles.choose} />
+          </div>
           {pieces.length === 0 ? (
             <p className="g">
               Your closet is empty. <Link href="/" className="u">Add some pieces first</Link>.
             </p>
           ) : (
-            <div className="picker">
+            <div className={`picker size-${tiles.size}`}>
               {shown.map((p) => {
                 const n = chosen.indexOf(p.id);
                 return (
-                  <button key={p.id} className={n >= 0 ? "sel" : ""} onClick={() => toggle(p.id)} aria-pressed={n >= 0}>
+                  <button
+                    key={p.id}
+                    className={n >= 0 ? "sel" : ""}
+                    onClick={() => toggle(p.id)}
+                    aria-pressed={n >= 0}
+                    aria-label={p.name}
+                    title={tiles.small ? p.name : undefined}
+                  >
                     <PieceImage piece={p} />
                     {n >= 0 && <span className="num">{n + 1}</span>}
-                    <span className="nm">{p.name}</span>
+                    {!tiles.small && <span className="nm">{p.name}</span>}
                   </button>
                 );
               })}

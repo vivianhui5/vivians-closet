@@ -1,19 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Piece } from "@/lib/store";
 import PieceEditor from "../../piece-editor";
 import PieceImage from "../../piece-image";
-
-// How many pieces fit on screen: large tiles, then about 20, 50 or 100 at a time.
-const SIZES = [
-  { key: "l", label: "Large" },
-  { key: "20", label: "20" },
-  { key: "50", label: "50" },
-  { key: "100", label: "100" },
-] as const;
-type Size = (typeof SIZES)[number]["key"];
-const KEY = "closet-tile-size";
+import { SizePicker, useTileSize } from "../../tile-size";
 
 export default function CategoryItems({
   title,
@@ -25,35 +16,14 @@ export default function CategoryItems({
   categories: string[];
 }) {
   const [editing, setEditing] = useState<Piece | null>(null);
-  const [size, setSize] = useState<Size>("l");
-  useEffect(() => {
-    const saved = localStorage.getItem(KEY);
-    if (SIZES.some((s) => s.key === saved)) setSize(saved as Size);
-  }, []);
-  const choose = (s: Size) => {
-    setSize(s);
-    localStorage.setItem(KEY, s);
-  };
-  const small = size === "50" || size === "100"; // names hide; hover shows them
+  const { size, choose, small } = useTileSize("closet-tile-size");
 
   return (
     <>
       <div className="h">
         <span>{title}</span>
         {pieces.length > 0 && (
-          <span className="sizes" role="group" aria-label="Tile size">
-            {SIZES.map((s) => (
-              <button
-                key={s.key}
-                className={size === s.key ? "on" : ""}
-                aria-pressed={size === s.key}
-                title={s.key === "l" ? "Large tiles" : `About ${s.label} on screen`}
-                onClick={() => choose(s.key)}
-              >
-                {s.label}
-              </button>
-            ))}
-          </span>
+          <SizePicker size={size} choose={choose} />
         )}
       </div>
       {pieces.length > 0 && (
