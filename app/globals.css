@@ -23,7 +23,7 @@ input, select { font: inherit; color: inherit; }
 .nav .links a.on, .nav .links a:hover { color: var(--ink); }
 .nav .logo { font-size: 14px; font-weight: 500; letter-spacing: .28em; }
 .nav .links .review { padding-left: 28px; border-left: 1px solid var(--line); }
-main { max-width: 1400px; margin: 0 auto; padding: 60px 40px 100px; }
+main { max-width: 1400px; margin: 0 auto; padding: 38px 40px 100px; }
 .h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 26px; }
 
 /* photo tile: cutouts sit on a light grey ground; white backgrounds blend away */
@@ -226,7 +226,7 @@ button.drop { width: 100%; }
   .nav .logo { font-size: 13px; letter-spacing: .22em; width: 100%; }
   .nav .links { margin-left: 0; gap: 18px; }
   .nav .links .review { padding-left: 18px; }
-  main { padding: 36px 18px 80px; }
+  main { padding: 24px 18px 80px; }
   .tiles, .items { grid-template-columns: 1fr 1fr; gap: 24px 10px; }
   .cat { grid-template-columns: 1fr; gap: 20px; }
   .cat .list { display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; }
