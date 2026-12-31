@@ -27,17 +27,19 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           ))}
         </div>
         <div>
-          <div className="h">
-            <span>
-              {category} <span className="g">{pieces.length}</span>
-            </span>
-          </div>
-          {pieces.length === 0 ? (
+          <CategoryItems
+            title={
+              <>
+                {category} <span className="g">{pieces.length}</span>
+              </>
+            }
+            pieces={pieces}
+            categories={categories}
+          />
+          {pieces.length === 0 && (
             <p className="g">
-              Nothing here yet. <Link href="/review" className="u">Upload photos</Link>
+              Nothing here yet. <Link href="/" className="u">Upload photos</Link>
             </p>
-          ) : (
-            <CategoryItems pieces={pieces} categories={categories} />
           )}
         </div>
       </div>
