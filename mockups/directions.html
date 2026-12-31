@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivian's Closet: design directions</title>
+<style>
+  @font-face { font-family: "Cormorant"; src: url(fonts/cormorant-garamond-latin-400-normal.woff2); font-weight: 400; }
+  @font-face { font-family: "Cormorant"; src: url(fonts/cormorant-garamond-latin-500-normal.woff2); font-weight: 500; }
+  @font-face { font-family: "Cormorant"; src: url(fonts/cormorant-garamond-latin-400-italic.woff2); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Cormorant"; src: url(fonts/cormorant-garamond-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+  @font-face { font-family: "Caveat"; src: url(fonts/caveat-latin-400-normal.woff2); font-weight: 400; }
+  @font-face { font-family: "Caveat"; src: url(fonts/caveat-latin-600-normal.woff2); font-weight: 600; }
+  @font-face { font-family: "DM Sans"; src: url(fonts/dm-sans-latin-400-normal.woff2); font-weight: 400; }
+  @font-face { font-family: "DM Sans"; src: url(fonts/dm-sans-latin-500-normal.woff2); font-weight: 500; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-300-normal.woff2); font-weight: 300; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-400-normal.woff2); font-weight: 400; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-300-italic.woff2); font-weight: 300; font-style: italic; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-400-italic.woff2); font-weight: 400; font-style: italic; }
+
+  :root { --blue: #4169b8; --blue-soft: #eef2fa; --ink: #1a1a1a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #dddad4; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); padding: 50px 0 100px; -webkit-font-smoothing: antialiased; }
+  .intro, .sec, .screen, .note { width: 1240px; margin-left: auto; margin-right: auto; }
+  .intro { margin-bottom: 50px; font-size: 15px; line-height: 1.6; color: #333; }
+  .intro h1 { font-size: 22px; font-weight: 400; margin-bottom: 8px; color: #111; }
+  .sec { font-size: 18px; margin-bottom: 6px; color: #111; }
+  .note { font-size: 14px; color: #555; margin-bottom: 14px; line-height: 1.55; }
+  .screen { margin-bottom: 80px; overflow: hidden; position: relative; }
+  .ph { overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
+  .heart { display: inline-block; vertical-align: -1px; }
+
+  /* =============== A · ATELIER =============== */
+  .A { background: #faf7f2; font-family: "DM Sans", sans-serif; font-size: 14px; padding: 0 56px 70px; }
+  .A .top { text-align: center; padding: 34px 0 0; }
+  .A .logo { font-size: 13px; letter-spacing: .34em; color: var(--blue); font-weight: 500; }
+  .A .nav { display: flex; justify-content: center; gap: 34px; margin-top: 16px; padding-bottom: 18px; border-bottom: 1px solid #e9e3d8; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #8a8275; }
+  .A .nav .on { color: var(--blue); }
+  .A .hero { display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center; padding: 56px 0 60px; }
+  .A .hello { font-family: "Cormorant", serif; font-style: italic; font-size: 64px; line-height: 1; color: #1d2a44; }
+  .A .hello em { color: var(--blue); }
+  .A .sub { margin-top: 18px; color: #7d7568; font-size: 15px; }
+  .A .sub b { font-weight: 500; color: #3d382f; }
+  .A .chips { display: flex; gap: 10px; margin-top: 26px; }
+  .A .chip { border: 1px solid #ddd4c6; border-radius: 999px; padding: 8px 16px; font-size: 13px; color: #4a443a; background: #fff; }
+  .A .chip.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .A .today { background: #fff; padding: 22px 22px 20px; box-shadow: 0 18px 40px -24px rgba(60,50,30,.35); }
+  .A .today .k { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); display: flex; justify-content: space-between; }
+  .A .today .k span:last-child { color: #8a8275; letter-spacing: .04em; text-transform: none; font-size: 13px; }
+  .A .today .pcs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 16px 0 14px; }
+  .A .today .ph { background: #f5f1ea; aspect-ratio: 3/4; }
+  .A .today .ph img { padding: 10%; }
+  .A .today .t { font-family: "Cormorant", serif; font-size: 24px; font-style: italic; }
+  .A .h2 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+  .A .h2 .t { font-family: "Cormorant", serif; font-size: 34px; font-weight: 500; }
+  .A .h2 .t span { font-size: 15px; font-family: "DM Sans"; color: #8a8275; margin-left: 8px; font-weight: 400; }
+  .A .h2 .r { font-size: 13px; color: var(--blue); }
+  .A .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 26px; }
+  .A .arch { aspect-ratio: 4/5; border-radius: 999px 999px 6px 6px; overflow: hidden; background: #f1ebe1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.15fr 1fr; gap: 3px; }
+  .A .arch .ph { background: #f1ebe1; }
+  .A .arch .ph img { padding: 12%; }
+  .A .arch .ph:first-child { grid-column: 1 / -1; }
+  .A .arch .ph:first-child img { padding: 18% 26% 4%; }
+  .A .arch.empty { display: grid; place-items: center; grid-template-columns: 1fr; grid-template-rows: 1fr; color: #a79d8d; font-family: "Cormorant", serif; font-style: italic; font-size: 20px; border: 1px dashed #d8cfbf; background: transparent; }
+  .A .lab { text-align: center; margin-top: 14px; }
+  .A .lab .n { font-family: "Cormorant", serif; font-size: 24px; }
+  .A .lab .c { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #9a9184; margin-top: 2px; }
+
+  /* =============== B · SCRAPBOOK =============== */
+  .B { background: #fdfcf9; background-image: radial-gradient(#e6e2da 1px, transparent 1.2px); background-size: 22px 22px; font-family: "DM Sans", sans-serif; font-size: 14px; padding: 0 56px 80px; }
+  .B .top { display: flex; align-items: center; padding: 30px 0 0; }
+  .B .logo { font-family: "Caveat", cursive; font-size: 38px; font-weight: 600; color: var(--blue); line-height: 1; }
+  .B .nav { margin-left: auto; display: flex; gap: 8px; }
+  .B .nav span { padding: 7px 15px; border-radius: 999px; color: #6b6b6b; }
+  .B .nav .on { background: var(--blue-soft); color: var(--blue); font-weight: 500; }
+  .B .hero { display: grid; grid-template-columns: 1fr 360px; gap: 40px; margin: 40px 0 50px; align-items: start; }
+  .B .hello { font-family: "Caveat", cursive; font-size: 52px; line-height: 1.05; color: #222; }
+  .B .hello u { text-decoration-color: #f2b8c6; text-decoration-thickness: 10px; text-underline-offset: -2px; text-decoration-skip-ink: none; }
+  .B .sub { margin-top: 10px; color: #6b6b6b; font-size: 15px; max-width: 520px; line-height: 1.6; }
+  .B .note-card { background: #fff6c9; padding: 22px 22px 18px; transform: rotate(1.5deg); box-shadow: 0 12px 24px -14px rgba(0,0,0,.3); position: relative; }
+  .B .note-card .hd { font-family: "Caveat", cursive; font-size: 28px; color: #444; }
+  .B .note-card .pcs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 8px; }
+  .B .note-card .ph { background: rgba(255,255,255,.6); aspect-ratio: 3/4; border-radius: 3px; }
+  .B .note-card .ph img { padding: 8%; }
+  .B .note-card .w { font-size: 13px; color: #7a6f40; }
+  .B .tape { position: absolute; width: 90px; height: 24px; background: repeating-linear-gradient(45deg, rgba(65,105,184,.28) 0 6px, rgba(65,105,184,.14) 6px 12px); top: -11px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+  .B .tape.pink { background: repeating-linear-gradient(90deg, rgba(242,170,190,.55) 0 8px, rgba(242,170,190,.3) 8px 16px); }
+  .B .h2 { font-family: "Caveat", cursive; font-size: 36px; margin-bottom: 26px; color: #333; }
+  .B .h2 span { font-family: "DM Sans"; font-size: 14px; color: #8a8a8a; margin-left: 8px; }
+  .B .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 34px; }
+  .B .pol { background: #fff; padding: 12px 12px 0; box-shadow: 0 10px 26px -16px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.06); position: relative; }
+  .B .pol:nth-child(4n+1) { transform: rotate(-1.6deg); }
+  .B .pol:nth-child(4n+2) { transform: rotate(1.2deg); }
+  .B .pol:nth-child(4n+3) { transform: rotate(-.6deg); }
+  .B .pol:nth-child(4n) { transform: rotate(1.8deg); }
+  .B .pol .cv { aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #f4f2ee; }
+  .B .pol .ph { background: #f4f2ee; }
+  .B .pol .ph img { padding: 10%; }
+  .B .pol .lab { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 4px 12px; }
+  .B .pol .lab .n { font-family: "Caveat", cursive; font-size: 30px; color: #2a2a2a; }
+  .B .pol .lab .c { font-size: 12px; color: #fff; background: var(--blue); border-radius: 999px; padding: 1px 9px; }
+  .B .pol.empty .cv { display: grid; place-items: center; grid-template-columns: 1fr; font-family: "Caveat", cursive; font-size: 26px; color: #b0aaa0; background: repeating-linear-gradient(-45deg, #f7f5f1 0 10px, #f2efea 10px 20px); }
+
+  /* =============== C · SOFT BOUTIQUE =============== */
+  .C { background: #f6f7fb; font-family: "DM Sans", sans-serif; font-size: 14px; padding: 22px 28px 60px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+  .C .side { background: #fff; border-radius: 22px; padding: 26px 18px; display: flex; flex-direction: column; gap: 4px; min-height: 860px; }
+  .C .logo { font-family: "Fraunces", serif; font-size: 24px; font-weight: 400; color: var(--blue); padding: 0 10px 22px; line-height: 1.1; }
+  .C .logo i { font-weight: 300; }
+  .C .side a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #5a5f6b; }
+  .C .side a.on { background: var(--blue-soft); color: var(--blue); font-weight: 500; }
+  .C .side a svg { width: 18px; height: 18px; flex: none; }
+  .C .side .sep { height: 1px; background: #eef0f4; margin: 14px 8px; }
+  .C .side .mini { font-size: 12px; color: #8b90a0; padding: 0 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+  .C .side .cl { display: flex; justify-content: space-between; padding: 7px 12px; color: #5a5f6b; }
+  .C .side .cl span:last-child { color: #a5aab8; }
+  .C .main { padding-top: 10px; }
+  .C .bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .C .hello { font-family: "Fraunces", serif; font-size: 36px; font-weight: 300; }
+  .C .hello i { color: var(--blue); }
+  .C .search { background: #fff; border-radius: 999px; padding: 11px 20px; width: 300px; color: #a5aab8; display: flex; gap: 10px; align-items: center; }
+  .C .btn { background: var(--blue); color: #fff; border-radius: 999px; padding: 11px 20px; font-weight: 500; margin-left: 12px; }
+  .C .row3 { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 18px; margin-bottom: 30px; }
+  .C .card { background: #fff; border-radius: 22px; padding: 20px 22px; }
+  .C .card .k { font-size: 12px; color: #8b90a0; letter-spacing: .06em; text-transform: uppercase; }
+  .C .card.today { background: linear-gradient(135deg, #4169b8, #6a8fd6); color: #fff; display: grid; grid-template-columns: 1fr 200px; gap: 16px; align-items: center; }
+  .C .card.today .k { color: rgba(255,255,255,.8); }
+  .C .card.today .t { font-family: "Fraunces", serif; font-size: 26px; margin: 6px 0 8px; font-weight: 300; }
+  .C .card.today .w { font-size: 13px; opacity: .9; }
+  .C .card.today .pcs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .C .card.today .ph { background: rgba(255,255,255,.92); border-radius: 12px; aspect-ratio: 1; }
+  .C .card.today .ph img { padding: 10%; }
+  .C .big { font-family: "Fraunces", serif; font-size: 44px; font-weight: 300; margin: 6px 0 2px; color: var(--blue); }
+  .C .card .s { color: #6b7080; font-size: 13px; }
+  .C .redisc { display: flex; gap: 8px; margin-top: 12px; }
+  .C .redisc .ph { width: 52px; height: 62px; background: #f3f4f8; border-radius: 10px; }
+  .C .redisc .ph img { padding: 8%; }
+  .C .wk { display: flex; gap: 6px; margin-top: 16px; }
+  .C .wk span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #8b90a0; background: #f3f4f8; }
+  .C .wk span.on { background: var(--blue-soft); color: var(--blue); font-weight: 500; }
+  .C .wk span.td { background: var(--blue); color: #fff; }
+  .C .redisc .ph { width: auto !important; flex: 1; height: 86px !important; }
+  .C .h2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .C .h2 .t { font-family: "Fraunces", serif; font-size: 24px; font-weight: 400; }
+  .C .pills { display: flex; gap: 8px; }
+  .C .pills span { padding: 7px 14px; border-radius: 999px; background: #fff; color: #5a5f6b; font-size: 13px; }
+  .C .pills .on { background: #1d2a44; color: #fff; }
+  .C .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .C .tile { background: #fff; border-radius: 22px; padding: 10px 10px 14px; }
+  .C .tile .cv { aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .C .tile .ph { background: #f3f4f8; border-radius: 14px; }
+  .C .tile .ph img { padding: 10%; }
+  .C .tile .lab { display: flex; justify-content: space-between; align-items: center; padding: 12px 6px 0; }
+  .C .tile .lab .n { font-weight: 500; font-size: 15px; }
+  .C .tile .lab .c { font-size: 12px; color: var(--blue); background: var(--blue-soft); padding: 3px 10px; border-radius: 999px; }
+  .C .tile.empty .cv { display: grid; place-items: center; grid-template-columns: 1fr; border: 1.5px dashed #d5dae6; border-radius: 14px; color: #a5aab8; }
+
+  /* =============== A2 · ATELIER CATEGORY =============== */
+  .A2 .crumbs { padding: 40px 0 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #9a9184; }
+  .A2 .crumbs b { color: var(--blue); font-weight: 400; }
+  .A2 .title { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 0 8px; }
+  .A2 .title .t { font-family: "Cormorant", serif; font-size: 62px; font-style: italic; line-height: 1; }
+  .A2 .title .t span { font-family: "DM Sans"; font-style: normal; font-size: 15px; color: #8a8275; margin-left: 12px; }
+  .A2 .tabs { display: flex; gap: 8px; margin: 22px 0 34px; flex-wrap: wrap; }
+  .A2 .tabs span { border: 1px solid #e3dccf; border-radius: 999px; padding: 7px 15px; font-size: 13px; color: #6d665a; background: #fff; }
+  .A2 .tabs .on { background: #1d2a44; border-color: #1d2a44; color: #fff; }
+  .A2 .items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 22px; }
+  .A2 .it .ph { background: #f1ebe1; aspect-ratio: 3/4; border-radius: 4px; position: relative; }
+  .A2 .it .ph img { padding: 12%; }
+  .A2 .it .fav { position: absolute; top: 10px; right: 10px; color: var(--blue); }
+  .A2 .it .n { font-family: "Cormorant", serif; font-size: 20px; margin-top: 10px; }
+  .A2 .it .m { font-size: 12px; color: #9a9184; margin-top: 1px; }
+  .A2 .tools { display: flex; gap: 18px; align-items: center; font-size: 13px; color: #8a8275; }
+  .A2 .tools .up { background: var(--blue); color: #fff; padding: 9px 18px; border-radius: 999px; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Three directions for a cuter, more personal closet</h1>
+  Each one keeps your French blue and the heart, and adds a few personal touches the current app doesn't have: a greeting, <b>today's outfit with the weather</b>, and gentle nudges like <b>“not worn in a while”</b>. The clothes stay the star in all three. Pick one, or mix and match, and I'll build it.
+</div>
+
+<div class="sec">A · Atelier: soft, editorial, romantic</div>
+<div class="note">Warm cream paper, an italic serif for headings, and arched “boutique window” frames for the categories. The calmest of the three, and the closest to what you have now, but much warmer.</div>
+<div class="screen A" id="A"></div>
+
+<div class="sec">A · Atelier: a category page</div>
+<div class="note">The same feel inside a category: a big italic title, pill tabs for switching categories, and small notes under each piece (worn count, a heart for favourites).</div>
+<div class="screen A A2" id="A2"></div>
+
+<div class="sec">B · Scrapbook: playful and handmade</div>
+<div class="note">Polaroids at slight angles, a handwritten font, blue gingham washi tape, and a sticky note for today's outfit. The cutest and most personal, like a mood board of your own closet.</div>
+<div class="screen B" id="B"></div>
+
+<div class="sec">C · Soft boutique: rounded and app-like</div>
+<div class="note">Rounded white cards on a pale blue-grey background, with a sidebar and a small dashboard (today's outfit, the week, things to rediscover). The friendliest to use day to day, and the most like a polished phone app.</div>
+<div class="screen C" id="C"></div>
+
+<script>
+const ph = (n) => `<div class="ph"><img src="img/${n}.webp" alt=""></div>`;
+const heart = (s = 12, fill = "none") => `<svg class="heart" width="${s}" height="${s * .92}" viewBox="0 0 24 22"><path d="M12 20.5s-8.5-5.2-10.2-10.6C.6 6 3 2 6.9 2 9.3 2 11 3.4 12 5.2 13 3.4 14.7 2 17.1 2 21 2 23.4 6 22.2 9.9 20.5 15.3 12 20.5 12 20.5z" fill="${fill === 'none' ? 'none' : 'currentColor'}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+const cats = [
+  ["Blouses", ["satin","shirt","shell"], 12],
+  ["Sweaters", ["greensw","navysw","brownsw"], 9],
+  ["Jackets", ["bomber","blazer","denim"], 7],
+  ["Pants", ["jeans","trouser","blkjeans"], 14],
+  ["Basics", ["tee","tee2","crew"], 18],
+  ["Shoes", ["loafer","sneaker","loafer2"], 8],
+  ["Knits", ["knit","crochet","choc"], 6],
+  ["Skirts", [], 0],
+];
+const today = ["blazer", "shell", "trouser", "loafer"];
+
+/* ---- A ---- */
+const navA = `<div class="top"><div class="logo">VIVIAN'S CLOSET ${heart(12)}</div>
+  <div class="nav"><span class="on">Closet</span><span>Calendar</span><span>Packing</span><span>Library</span><span>Stats</span></div></div>`;
+document.getElementById("A").innerHTML = navA + `
+  <div class="hero">
+    <div>
+      <div class="hello">Good morning, <em>Vivian</em></div>
+      <div class="sub">Thursday, December 31 · <b>34° and clear</b> in Boston · 74 pieces</div>
+      <div class="chips"><span class="chip blue">+ Upload photos</span><span class="chip">Plan this week</span><span class="chip">Not worn lately · 6</span></div>
+    </div>
+    <div class="today">
+      <div class="k"><span>Today's outfit</span><span>☀︎ 34° / 22°</span></div>
+      <div class="pcs">${today.map(ph).join("")}</div>
+      <div class="t">New Year's Eve dinner</div>
+    </div>
+  </div>
+  <div class="h2"><div class="t">The closet<span>8 categories</span></div><div class="r">Arrange</div></div>
+  <div class="grid">${cats.map(([n, ims, c]) => `<div>
+    ${ims.length ? `<div class="arch">${ims.map(ph).join("")}</div>` : `<div class="arch empty">empty, for now</div>`}
+    <div class="lab"><div class="n">${n}</div><div class="c">${c} pieces</div></div></div>`).join("")}</div>`;
+
+/* ---- A2 ---- */
+const sweaters = [["navysw","Navy crewneck","Worn 12 times",1],["greensw","Green cardigan","Worn 4 times",0],["brownsw","Rust wool jumper","Not worn in 2 months",0],["knit","Cream cable knit","Worn 9 times",1],["crew","Grey crewneck","Worn 6 times",0],["crochet","Crochet poncho","New this week",0],["choc","Chocolate knit","Worn 3 times",0],["tee2","Ribbed long sleeve","Worn 7 times",1],["bomber","Rust bomber","Worn twice",0],["denim","Denim jacket","Worn 10 times",0]];
+document.getElementById("A2").innerHTML = navA + `
+  <div class="crumbs"><b>Closet</b> &nbsp;/&nbsp; Sweaters</div>
+  <div class="title"><div class="t">Sweaters<span>9 pieces</span></div>
+    <div class="tools"><span>Rename</span><span>Sort: most worn</span><span class="up">+ Upload photos</span></div></div>
+  <div class="tabs">${["Blouses","Sweaters","Jackets","Pants","Basics","Shoes","Knits","Skirts"].map(c => `<span class="${c === 'Sweaters' ? 'on' : ''}">${c}</span>`).join("")}</div>
+  <div class="items">${sweaters.map(([i, n, m, f]) => `<div class="it"><div class="ph">${ph(i).slice(16, -6)}${f ? `<span class="fav">${heart(14, 1)}</span>` : ''}</div><div class="n">${n}</div><div class="m">${m}</div></div>`).join("")}</div>`;
+
+/* ---- B ---- */
+document.getElementById("B").innerHTML = `
+  <div class="top"><div class="logo">Vivian's closet ${heart(22)}</div>
+    <div class="nav"><span class="on">Closet</span><span>Calendar</span><span>Packing</span><span>Library</span><span>Stats</span></div></div>
+  <div class="hero">
+    <div>
+      <div class="hello">hi Vivian! what are we <u>wearing</u> today?</div>
+      <div class="sub">It's 34° and sunny in Boston. You have 74 pieces, 3 outfits planned this week, and 6 things you haven't worn in a while.</div>
+    </div>
+    <div class="note-card"><span class="tape"></span>
+      <div class="hd">today ♡ NYE dinner</div>
+      <div class="pcs">${today.map(ph).join("")}</div>
+      <div class="w">☀︎ 34° / 22° · bring the wool coat</div>
+    </div>
+  </div>
+  <div class="h2">my closet<span>8 categories · drag photos anywhere to add</span></div>
+  <div class="grid">${cats.map(([n, ims, c], i) => `<div class="pol${ims.length ? '' : ' empty'}">${i % 3 === 0 ? `<span class="tape${i % 2 ? '' : ' pink'}"></span>` : ''}
+    <div class="cv">${ims.length ? ims.concat(ims[0] === 'satin' ? ['tee'] : ims[0] === 'greensw' ? ['knit'] : ims[0] === 'bomber' ? ['choc'] : ims[0] === 'jeans' ? ['jeans2'] : ims[0] === 'tee' ? ['gym'] : ims[0] === 'loafer' ? ['bra'] : ['crew']).map(ph).join("") : 'nothing yet!'}</div>
+    <div class="lab"><span class="n">${n.toLowerCase()}</span><span class="c">${c}</span></div></div>`).join("")}</div>`;
+
+/* ---- C ---- */
+const ic = {
+  closet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6a2 2 0 1 1 2-2M12 6v1.5L3 15h18l-9-7.5"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  pack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V4.5h6V7"/></svg>',
+  lib: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.3-8.4-8.7C2.6 8 4.6 5 7.6 5c2 0 3.4 1.1 4.4 2.6C13 6.1 14.4 5 16.4 5c3 0 5 3 4 6.3C19 15.7 12 20 12 20z"/></svg>',
+  stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
+};
+document.getElementById("C").innerHTML = `
+  <div class="side">
+    <div class="logo">Vivian's<br><i>closet</i> ${heart(16)}</div>
+    <a class="on">${ic.closet}Closet</a><a>${ic.cal}Calendar</a><a>${ic.pack}Packing</a><a>${ic.lib}Library</a><a>${ic.stats}Stats</a>
+    <div class="sep"></div>
+    <div class="mini">Categories</div>
+    ${cats.map(([n, , c]) => `<div class="cl"><span>${n}</span><span>${c}</span></div>`).join("")}
+  </div>
+  <div class="main">
+    <div class="bar"><div class="hello">Good morning, <i>Vivian</i></div>
+      <div style="display:flex"><div class="search">⌕ &nbsp;Search your closet</div><div class="btn">+ Upload</div></div></div>
+    <div class="row3">
+      <div class="card today"><div><div class="k">Today · Thu 31</div><div class="t">NYE dinner</div><div class="w">☀︎ 34° / 22° in Boston</div></div>
+        <div class="pcs">${today.map(ph).join("")}</div></div>
+      <div class="card"><div class="k">This week</div><div class="big">3</div><div class="s">outfits planned, 4 days open</div>
+        <div class="wk">${["M","T","W","T","F","S","S"].map((d,i)=>`<span class="${[3,4,5].includes(i)?'on':''}${i===3?' td':''}">${d}</span>`).join("")}</div></div>
+      <div class="card"><div class="k">Rediscover</div><div class="s" style="margin-top:6px">Not worn in 30+ days. Maybe this weekend?</div>
+        <div class="redisc">${["brownsw","satin","bomber","loafer2"].map(ph).join("")}</div></div>
+    </div>
+    <div class="h2"><div class="t">Your closet</div><div class="pills"><span class="on">All 74</span><span>Most worn</span><span>Favourites</span><span>Recently added</span></div></div>
+    <div class="grid">${cats.map(([n, ims, c]) => `<div class="tile${ims.length ? '' : ' empty'}"><div class="cv">${ims.length ? ims.concat([{satin:'tee',greensw:'knit',bomber:'choc',jeans:'jeans2',tee:'gym',loafer:'bra',knit:'brownsw'}[ims[0]]]).slice(0,4).map(ph).join("") : '+ Add pieces'}</div>
+      <div class="lab"><span class="n">${n}</span><span class="c">${c}</span></div></div>`).join("")}</div>
+  </div>`;
+</script>
+</body>
+</html>
