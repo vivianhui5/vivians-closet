@@ -1,15 +1,16 @@
 # Vivian's Closet
 
+a virtual closet, easy upload of photos --> AI cleans it into a simple front view, plan outfits on a calendar, pack suitcases for traveling outfits
+
+<table>
   <tr>
-    <td width="50%"><img src="docs/closet.jpg" alt="closet"><br>my virtual closet=</td>
-    <td width="50%"><img src="docs/calendar.jpg" alt="calendar"><br>draggable weekly outfit planning</td>
+    <td width="33%" valign="top">snap a photo, AI cleans it up<br><img src="docs/before-after.jpg" alt="before and after"></td>
+    <td width="33%" valign="top">my virtual closet<br><img src="docs/closet.jpg" alt="closet"></td>
+    <td width="33%" valign="top">draggable weekly outfit planning<br><img src="docs/calendar.jpg" alt="calendar"></td>
   </tr>
   <tr>
-    <td><img src="docs/builder.jpg" alt="outfit builder"><br>create outputs</td>
-    <td><img src="docs/library.jpg" alt="library"><br> and when you wore it</td>
-  </tr>
-  <tr>
-    <td><img src="docs/outfit.jpg" alt="one outfit"><br>open one to see its days and pieces</td>
-    <td><img src="docs/arrange.jpg" alt="arrange"><br>drag categories into your own order</td>
+    <td valign="top">pack a suitcase for a trip<br><img src="docs/packing.jpg" alt="trip packing"></td>
+    <td valign="top">every outfit and when you wore it<br><img src="docs/library.jpg" alt="library"></td>
+    <td></td>
   </tr>
 </table>
