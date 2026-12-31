@@ -4,9 +4,9 @@
   --ink: #111111;
   --grey: #8a8a8a;
   --line: #e7e6e3;
-  --blue: #2c4a7c;
-  --blue-soft: #edf1f7;
-  --blue-mid: #dfe6f1;
+  --blue: #4169b8;
+  --blue-soft: #eef2fa;
+  --blue-mid: #dfe7f6;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -338,7 +338,7 @@ button.drop { width: 100%; }
 .tiles a:hover .row span:first-child, button.tile:hover .row span:first-child { color: var(--blue); }
 .tiles .tile .empty, .cover .empty { color: var(--blue); opacity: .75; }
 .btn { background: var(--blue); }
-.btn:hover { background: #233d68; }
+.btn:hover { background: #34579c; }
 .h .tools button:not(.g):hover { color: var(--blue); }
 .h .tools button.g:hover { color: var(--blue); }
 .sizes button:hover, .sizes button.on { color: var(--blue); }
@@ -359,9 +359,13 @@ button.drop { width: 100%; }
 .sec-h { color: var(--blue); }
 .day .d { background: var(--blue-soft); }
 .day.today .d { background: var(--blue-mid); border-bottom-color: var(--blue); }
-.day.over, .bank.over { background: #f5f7fb; }
+.day.over, .bank.over { background: #f5f7fc; }
 .drop-line { background: var(--blue); }
 .wx svg { color: var(--blue); }
 .arr:focus-visible { outline-color: var(--blue); }
 main.dropping { outline-color: var(--blue); }
 .place-list button:hover { background: var(--blue-soft); }
+/* blue text a touch heavier so it reads as colour, not black */
+.nav .logo { font-weight: 600; }
+.nav .links a.on, .sec-h, .cat .list a.on, .u, .csel-list li.cur, .day.today .d, .card .actions .add { font-weight: 500; }
+.tiles .tile .empty, .cover .empty { opacity: 1; }
