@@ -21,13 +21,12 @@ export default async function PackingPage() {
       <div className="tiles">
         {list.map((s) => {
           const ps = suitcasePieceIds(s, fits).map((id) => byId.get(id)).filter((p): p is Piece => !!p);
-          const packed = ps.filter((p) => s.packedIds.includes(p.id)).length;
           return (
             <Link key={s.id} href={`/packing/${s.id}`}>
               <Cover all pieces={ps} empty="Empty suitcase" />
               <div className="row">
                 <span>{s.name}</span>
-                <span className="g">{ps.length ? `${packed}/${ps.length} packed` : ""}</span>
+                <span className="g">{ps.length || ""}</span>
               </div>
               {(s.startDate || s.endDate) && <div className="g">{tripDates(s.startDate, s.endDate)}</div>}
             </Link>

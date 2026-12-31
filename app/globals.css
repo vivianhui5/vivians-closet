@@ -189,18 +189,8 @@ button.drop { width: 100%; }
 .new-trip .field .g, .trip-head .field .g { flex: none; width: 52px; }
 .new-trip .actions { display: flex; gap: 16px; margin-top: 6px; }
 .trip-head { display: grid; grid-template-columns: minmax(0, 1fr) 220px 220px; gap: 30px; align-items: end; margin-bottom: 50px; }
+.items .row { display: flex; justify-content: space-between; gap: 10px; }
 .sec-h { display: flex; justify-content: space-between; align-items: baseline; margin: 44px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.pack { list-style: none; }
-.pack li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
-.pack .check { flex: 1; display: grid; grid-template-columns: 16px 40px minmax(0, 1.2fr) minmax(0, 1.4fr) 110px; gap: 16px; align-items: center; padding: 8px 0; text-align: left; }
-.pack .box { width: 14px; height: 14px; border: 1px solid var(--grey); position: relative; }
-.pack .done .box { background: var(--ink); border-color: var(--ink); }
-.pack .done .box::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 1px 1px 0; transform: rotate(45deg); }
-.pack .done .nm { text-decoration: line-through; color: var(--grey); }
-.pack .ph img { padding: 6%; }
-.pack .for { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pack .x { width: 30px; text-align: center; }
-.pack .x:hover { color: var(--ink); }
 .picker button:disabled { cursor: default; opacity: .55; }
 
 /* login */
@@ -231,9 +221,7 @@ button.drop { width: 100%; }
   .sheet { max-height: 85vh; padding: 24px 18px 30px; }
   .tiles.small { grid-template-columns: 1fr 1fr; }
   .trip-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; }
-  .pack .check { grid-template-columns: 16px 40px minmax(0, 1fr); }
-  .pack .for, .pack .cat { display: none; }
-  .builder aside { position: static; }
+      .builder aside { position: static; }
   .builder aside .cover { max-width: 260px; }
   .picker { grid-template-columns: 1fr 1fr 1fr; gap: 18px 8px; }
   .drop { height: 180px; }

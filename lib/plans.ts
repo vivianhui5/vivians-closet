@@ -4,7 +4,7 @@ export type Outfit = { id: string; name: string; pieceIds: string[]; createdAt: 
 // One event on one day; several per day are fine. outfitId links the look for it.
 export type CalEvent = { id: string; date: string; time: string; title: string; outfitId: string | null };
 
-// A trip: outfits to bring, plus any extra loose pieces. The packing list is everything in both.
+// A trip: outfits to bring, plus any extra loose pieces.
 export type Suitcase = {
   id: string;
   name: string;
@@ -12,7 +12,6 @@ export type Suitcase = {
   endDate: string;
   outfitIds: string[];
   pieceIds: string[]; // extra pieces, not part of an outfit
-  packedIds: string[]; // pieces ticked off the packing list
   createdAt: string;
 };
 

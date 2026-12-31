@@ -72,7 +72,6 @@ export default function OutfitBuilder({
           </Link>
         </span>
         {event && <span className="g">For {event.label}</span>}
-        {suitcase && !outfit && <span className="g">Goes into {suitcase.name} and your outfits</span>}
       </div>
 
       <div className="builder">

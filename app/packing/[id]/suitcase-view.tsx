@@ -41,7 +41,7 @@ export default function SuitcaseView({
     }
   };
 
-  const toggle = (key: "outfitIds" | "pieceIds" | "packedIds", id: string) =>
+  const toggle = (key: "outfitIds" | "pieceIds", id: string) =>
     save({ [key]: s[key].includes(id) ? s[key].filter((x) => x !== id) : [...s[key], id] });
 
   const remove = async () => {
@@ -54,7 +54,7 @@ export default function SuitcaseView({
   const looks = outfits.filter((o) => s.outfitIds.includes(o.id));
   const byPiece = useMemo(() => new Map(closet.map((p) => [p.id, p])), [closet]);
 
-  // Packing list: every piece, with the outfits it's for.
+  // Everything going in the suitcase, with the outfits each piece is for.
   const list = useMemo(() => {
     const rows = new Map<string, { piece: Piece; outfits: string[]; extra: boolean }>();
     for (const o of looks)
@@ -74,7 +74,6 @@ export default function SuitcaseView({
     return [...rows.values()].sort((a, b) => order(a.piece.category) - order(b.piece.category));
   }, [looks, s.pieceIds, byPiece, categories]);
 
-  const packed = list.filter((r) => s.packedIds.includes(r.piece.id)).length;
   const inOutfits = new Set(looks.flatMap((o) => o.pieces.map((p) => p.id)));
 
   return (
@@ -143,45 +142,31 @@ export default function SuitcaseView({
 
       <div className="sec-h">
         <span>
-          Packing list <span className="g">{list.length ? `${packed} of ${list.length} packed` : ""}</span>
+          Bringing <span className="g">{list.length ? `${list.length} ${list.length === 1 ? "piece" : "pieces"}` : ""}</span>
         </span>
-        <span className="tools">
-          {packed > 0 && (
-            <button className="g link" onClick={() => save({ packedIds: [] })}>
-              Unpack all
-            </button>
-          )}
-          <button className="g link" onClick={() => setPicking("pieces")}>
-            Add pieces
-          </button>
-        </span>
+        <button className="g link" onClick={() => setPicking("pieces")}>
+          Add pieces
+        </button>
       </div>
       {list.length === 0 ? (
         <p className="g">Pieces from the outfits show up here, plus anything extra you add.</p>
       ) : (
-        <ul className="pack">
-          {list.map(({ piece, outfits: names, extra }) => {
-            const done = s.packedIds.includes(piece.id);
-            return (
-              <li key={piece.id} className={done ? "done" : ""}>
-                <button className="check" onClick={() => toggle("packedIds", piece.id)} aria-pressed={done}>
-                  <span className="box" />
-                  <PieceImage piece={piece} />
-                  <span className="nm">{piece.name}</span>
-                  <span className="g for">{names.length ? names.join(", ") : "Extra"}</span>
-                  <span className="g cat">{piece.category}</span>
-                </button>
-                {extra && !names.length ? (
-                  <button className="g x" onClick={() => toggle("pieceIds", piece.id)} aria-label={`Take out ${piece.name}`}>
-                    ×
+        <div className="items">
+          {list.map(({ piece, outfits: names, extra }) => (
+            <div key={piece.id}>
+              <PieceImage piece={piece} />
+              <div className="nm row">
+                <span>{piece.name}</span>
+                {extra && !names.length && (
+                  <button className="g link" onClick={() => toggle("pieceIds", piece.id)}>
+                    Take out
                   </button>
-                ) : (
-                  <span className="x" />
                 )}
-              </li>
-            );
-          })}
-        </ul>
+              </div>
+              <div className="g">{names.length ? names.join(", ") : "Extra"}</div>
+            </div>
+          ))}
+        </div>
       )}
 
       {picking === "outfits" && (
@@ -199,7 +184,7 @@ export default function SuitcaseView({
                     <Cover all pieces={o.pieces} empty="No pieces" />
                     <div className="row">
                       <span>{o.name}</span>
-                      {on && <span className="g">Packed</span>}
+                      {on && <span className="g">In suitcase</span>}
                     </div>
                   </button>
                 );

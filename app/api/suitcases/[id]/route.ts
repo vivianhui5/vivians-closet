@@ -13,7 +13,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (typeof body.name === "string" && body.name.trim()) patch.name = body.name.trim().slice(0, 60);
   for (const k of ["startDate", "endDate"] as const)
     if (body[k] !== undefined) patch[k] = isDate(body[k]) ? body[k] : "";
-  for (const k of ["outfitIds", "pieceIds", "packedIds"] as const) {
+  for (const k of ["outfitIds", "pieceIds"] as const) {
     const v = ids(body[k]);
     if (v) patch[k] = v;
   }

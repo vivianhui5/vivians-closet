@@ -16,7 +16,6 @@ export async function POST(req: Request) {
       endDate: date(body.endDate),
       outfitIds: [],
       pieceIds: [],
-      packedIds: [],
       createdAt: new Date().toISOString(),
     }),
   );
