@@ -114,12 +114,9 @@ export default function SuitcaseView({
         <span>
           Outfits <span className="g">{looks.length}</span>
         </span>
-        <span className="tools">
-          <button className="g link" onClick={() => setPicking("outfits")}>
-            Add outfits
-          </button>
-          <button onClick={() => setBuilding({})}>Create outfit</button>
-        </span>
+        <button className="g link" onClick={() => setPicking("outfits")}>
+          Add outfit
+        </button>
       </div>
       {looks.length === 0 ? (
         <div className="tiles small">
@@ -201,37 +198,33 @@ export default function SuitcaseView({
       )}
 
       {picking === "outfits" && (
-        <Sheet title="Add outfits" onClose={() => setPicking(null)}>
-          {outfits.length === 0 ? (
-            <p className="g">
-              No outfits yet.{" "}
-              <button
-                className="u"
-                onClick={() => {
-                  setPicking(null);
-                  setBuilding({});
-                }}
-              >
-                Create one
-              </button>
-            </p>
-          ) : (
-            <div className="tiles small">
-              {outfits.map((o) => {
-                const on = s.outfitIds.includes(o.id);
-                return (
-                  <button key={o.id} className={`tile${on ? " cur" : ""}`} onClick={() => toggle("outfitIds", o.id)}>
-                    <Cover all pieces={o.pieces} empty="No pieces" />
-                    {on && (
-                      <div className="row">
-                        <span className="g">In suitcase</span>
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+        <Sheet title="Add outfit" onClose={() => setPicking(null)}>
+          <div className="tiles small">
+            <button
+              className="tile"
+              onClick={() => {
+                setPicking(null);
+                setBuilding({});
+              }}
+            >
+              <div className="cover one">
+                <div className="empty">+ New outfit</div>
+              </div>
+            </button>
+            {outfits.map((o) => {
+              const on = s.outfitIds.includes(o.id);
+              return (
+                <button key={o.id} className={`tile${on ? " cur" : ""}`} onClick={() => toggle("outfitIds", o.id)}>
+                  <Cover all pieces={o.pieces} empty="No pieces" />
+                  {on && (
+                    <div className="row">
+                      <span className="g">In suitcase</span>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </Sheet>
       )}
 
