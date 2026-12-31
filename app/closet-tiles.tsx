@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { slug } from "@/lib/categories";
 import type { Piece } from "@/lib/store";
 import Cover from "./cover";
+import Sheet from "./sheet";
 import { hasFiles, useUpload } from "./use-upload";
 
 type ByCat = Record<string, { cover: Piece[]; count: number }>;
@@ -44,7 +45,6 @@ export default function ClosetTiles({
   }, [processing, router]);
   const [order, setOrder] = useState(categories);
   const [arranging, setArranging] = useState(false);
-  const [dragged, setDragged] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
@@ -56,23 +56,6 @@ export default function ClosetTiles({
       setOrder(before);
       setError(e.message);
     });
-  };
-
-  const move = (c: string, by: number) => {
-    const i = order.indexOf(c);
-    const j = i + by;
-    if (j < 0 || j >= order.length) return;
-    const next = [...order];
-    [next[i], next[j]] = [next[j], next[i]];
-    saveOrder(next);
-  };
-
-  const dropOn = (target: string) => {
-    if (!dragged || dragged === target) return;
-    const next = order.filter((c) => c !== dragged);
-    next.splice(next.indexOf(target) + (order.indexOf(dragged) < order.indexOf(target) ? 1 : 0), 0, dragged);
-    setDragged(null);
-    saveOrder(next);
   };
 
   const remove = (c: string) =>
@@ -137,8 +120,8 @@ export default function ClosetTiles({
         </div>
       )}
 
-      <div className={`tiles${arranging ? " arranging" : ""}`}>
-        {order.map((c, i) => {
+      <div className="tiles closet">
+        {order.map((c) => {
           const { cover, count } = byCat[c] ?? { cover: [], count: 0 };
           const row = (
             <div className="row">
@@ -146,54 +129,19 @@ export default function ClosetTiles({
               <span className="g">{count}</span>
             </div>
           );
-          if (!arranging && !count)
-            return (
-              <button key={c} className="tile" onClick={upload.pick}>
-                <Cover pieces={cover} />
-                {row}
-              </button>
-            );
-          if (!arranging)
-            return (
-              <Link key={c} href={`/closet/${slug(c)}`}>
-                <Cover pieces={cover} />
-                {row}
-              </Link>
-            );
-          return (
-            <div
-              key={c}
-              draggable
-              onDragStart={(e) => (e.stopPropagation(), setDragged(c))}
-              onDragEnd={() => setDragged(null)}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                if (hasFiles(e)) return;
-                e.stopPropagation();
-                dropOn(c);
-              }}
-              className={dragged === c ? "dragging" : ""}
-            >
+          return count ? (
+            <Link key={c} href={`/closet/${slug(c)}`}>
               <Cover pieces={cover} />
               {row}
-              <div className="arrange">
-                <button onClick={() => move(c, -1)} disabled={i === 0} aria-label={`Move ${c} earlier`}>
-                  ←
-                </button>
-                <button onClick={() => move(c, 1)} disabled={i === order.length - 1} aria-label={`Move ${c} later`}>
-                  →
-                </button>
-                {count === 0 && (
-                  <button className="rm" onClick={() => remove(c)}>
-                    Remove
-                  </button>
-                )}
-              </div>
-            </div>
+            </Link>
+          ) : (
+            <button key={c} className="tile" onClick={upload.pick}>
+              <Cover pieces={cover} />
+              {row}
+            </button>
           );
         })}
-        {!arranging &&
-          (adding ? (
+        {(adding ? (
             <form className="cover one new-trip" onSubmit={add}>
               <div>
                 <label className="field">
@@ -227,11 +175,114 @@ export default function ClosetTiles({
       </div>
 
       <div className="add-cat">
-        <button className="g link" onClick={() => (setArranging(!arranging), setError(""))}>
-          {arranging ? <span className="ink">Done arranging</span> : "Arrange"}
+        <button className="g link" onClick={() => (setArranging(true), setError(""))}>
+          Arrange
         </button>
-        {error && !adding && <span className="err">{error}</span>}
+        {error && !adding && !arranging && <span className="err">{error}</span>}
       </div>
+
+      {arranging && (
+        <Arrange
+          order={order}
+          counts={Object.fromEntries(order.map((c) => [c, byCat[c]?.count ?? 0]))}
+          covers={byCat}
+          error={error}
+          onOrder={saveOrder}
+          onRemove={remove}
+          onClose={() => (setArranging(false), setError(""))}
+        />
+      )}
     </main>
+  );
+}
+
+// Reorder the closet: small tiles you drag (or move with the arrow keys). Saves as soon as you let go.
+function Arrange({
+  order,
+  counts,
+  covers,
+  error,
+  onOrder,
+  onRemove,
+  onClose,
+}: {
+  order: string[];
+  counts: Record<string, number>;
+  covers: ByCat;
+  error: string;
+  onOrder: (next: string[]) => void;
+  onRemove: (c: string) => void;
+  onClose: () => void;
+}) {
+  const [list, setList] = useState(order);
+  useEffect(() => setList(order), [order]);
+  const [dragged, setDragged] = useState<string | null>(null);
+
+  // While dragging, the list rearranges live under the pointer.
+  const moveTo = (c: string, target: string) => {
+    if (c === target) return;
+    setList((l) => {
+      const next = l.filter((x) => x !== c);
+      next.splice(l.indexOf(target), 0, c);
+      return next;
+    });
+  };
+  const commit = (next: string[]) => next.join("\n") !== order.join("\n") && onOrder(next);
+
+  const nudge = (c: string, by: number) => {
+    const i = list.indexOf(c);
+    const j = i + by;
+    if (j < 0 || j >= list.length) return;
+    const next = [...list];
+    [next[i], next[j]] = [next[j], next[i]];
+    setList(next);
+    commit(next);
+  };
+
+  return (
+    <Sheet title="Arrange your closet" onClose={onClose}>
+      {error && <p className="err">{error}</p>}
+      <div className="arrange-grid">
+        {list.map((c) => (
+          <div
+            key={c}
+            className={`arr${dragged === c ? " dragging" : ""}`}
+            draggable
+            tabIndex={0}
+            aria-label={`${c}. Drag, or use the arrow keys, to move it.`}
+            onDragStart={(e) => {
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", c);
+              setDragged(c);
+            }}
+            onDragEnter={() => dragged && moveTo(dragged, c)}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => e.preventDefault()}
+            onDragEnd={() => {
+              setDragged(null);
+              commit(list);
+            }}
+            onKeyDown={(e) => {
+              const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+              if (!by) return;
+              e.preventDefault();
+              nudge(c, by);
+            }}
+          >
+            <Cover pieces={covers[c]?.cover ?? []} empty="" />
+            <div className="row">
+              <span>{c}</span>
+              {counts[c] ? (
+                <span className="g">{counts[c]}</span>
+              ) : (
+                <button className="g link" onClick={() => onRemove(c)}>
+                  Remove
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Sheet>
   );
 }

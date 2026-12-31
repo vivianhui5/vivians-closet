@@ -12,12 +12,12 @@ export type DayWeather = { code: number; hi: number; lo: number };
 const KEY = "closet-weather-place";
 const fahrenheit = () => typeof navigator !== "undefined" && /^en-US|^en$/i.test(navigator.language);
 
-// The town for a position (free, no key), e.g. "Cambridge". Rounded so only the rough area is sent.
+// The city for a position (free, no key), e.g. "Charlottesville" rather than a small area like "Rio". Rounded so only the rough area is sent.
 async function townAt(lat: number, lon: number): Promise<string> {
   try {
     const q = `latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&localityLanguage=en`;
     const j = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?${q}`).then((r) => r.json());
-    return j.locality || j.city || "Current location";
+    return j.city || j.locality || "Current location";
   } catch {
     return "Current location";
   }

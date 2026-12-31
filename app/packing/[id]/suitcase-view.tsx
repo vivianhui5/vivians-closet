@@ -48,7 +48,7 @@ export default function SuitcaseView({
     save({ [key]: s[key].includes(id) ? s[key].filter((x) => x !== id) : [...s[key], id] });
 
   const remove = async () => {
-    if (!confirm(`Delete the suitcase "${s.name}"? Its outfits stay in your outfit library.`)) return;
+    if (!confirm(`Delete the suitcase "${s.name}"? Its outfits stay in your library.`)) return;
     await fetch(`/api/suitcases/${s.id}`, { method: "DELETE" });
     router.push("/packing");
     router.refresh();

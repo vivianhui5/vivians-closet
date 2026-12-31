@@ -54,12 +54,16 @@ button.drop { width: 100%; }
 .card .actions .add { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .card .actions button:disabled { opacity: .4; cursor: default; }
 .foot { margin-top: 50px; }
-.tiles.arranging > div { cursor: grab; }
-.tiles.arranging > div.dragging { opacity: .4; }
-.tiles .arrange { display: flex; gap: 14px; margin-top: 6px; color: var(--grey); }
-.tiles .arrange button:hover:not(:disabled) { color: var(--ink); }
-.tiles .arrange button:disabled { opacity: .3; cursor: default; }
-.tiles .arrange .rm { margin-left: auto; }
+.tiles.closet .cover { aspect-ratio: 6/7; }
+/* arrange modal */
+.arrange-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 12px; }
+.arr { cursor: grab; user-select: none; }
+.arr:active { cursor: grabbing; }
+.arr.dragging { opacity: .35; }
+.arr .cover { aspect-ratio: 1; }
+.arr .row { display: flex; justify-content: space-between; gap: 6px; margin-top: 7px; font-size: 12px; }
+.arr .row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arr:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .add-cat { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
 .add-cat .err { color: #a33; }
 
@@ -241,6 +245,7 @@ button.drop { width: 100%; }
   .editor { grid-template-columns: 120px 1fr; gap: 18px; }
   .items .item .edit { opacity: 1; }
   .tiles.small { grid-template-columns: 1fr 1fr; }
+  .arrange-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .trip-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; }
       .builder aside { position: static; }
   .builder aside .cover { max-width: 260px; }
@@ -264,7 +269,7 @@ button.drop { width: 100%; }
 .place-list button { text-align: left; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .place-list button:hover { background: #faf9f7; }
 .place-list .g { font-size: 12px; }
-/* outfit library: one outfit */
+/* library: one outfit */
 .look-view { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; }
 .worn { list-style: none; margin-bottom: 28px; }
 .worn li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }

@@ -70,7 +70,7 @@ export default function OutfitGrid({
     <main>
       <div className="h">
         <span>
-          Outfit library <span className="g">{shown.length === looks.length ? looks.length : `${shown.length} of ${looks.length}`}</span>
+          Library <span className="g">{shown.length === looks.length ? looks.length : `${shown.length} of ${looks.length}`}</span>
         </span>
       </div>
 
