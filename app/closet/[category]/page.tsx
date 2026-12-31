@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { fromSlug, slug } from "@/lib/categories";
 import { listCategories } from "@/lib/category-store";
 import { inCloset, listPieces } from "@/lib/store";
-import PieceImage from "../../piece-image";
+import CategoryItems from "./category-items";
 
 export const dynamic = "force-dynamic";
 
@@ -37,14 +37,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               Nothing here yet. <Link href="/review" className="u">Upload photos</Link>
             </p>
           ) : (
-            <div className="items">
-              {pieces.map((p) => (
-                <div key={p.id}>
-                  <PieceImage piece={p} />
-                  <div className="nm">{p.name}</div>
-                </div>
-              ))}
-            </div>
+            <CategoryItems pieces={pieces} categories={categories} />
           )}
         </div>
       </div>

@@ -166,6 +166,17 @@ button.drop { width: 100%; }
 .tiles.small { grid-template-columns: repeat(5, 1fr); gap: 26px 14px; }
 .tiles .tile.cur .cover { outline: 1px solid var(--ink); outline-offset: 3px; }
 
+/* edit a piece */
+.sheet.narrow { width: min(640px, 100%); }
+.editor { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start; }
+.editor .fields { display: grid; gap: 14px; }
+.editor .links { display: flex; justify-content: space-between; margin-top: 18px; }
+.items .item { display: block; width: 100%; text-align: left; }
+.items .item .nm { display: flex; }
+.items .item .edit { opacity: 0; transition: opacity .15s; }
+.items .item:hover .edit, .items .item:focus-visible .edit { opacity: 1; }
+.items .item:hover .ph { outline: 1px solid var(--line); outline-offset: 3px; }
+
 /* stats */
 .lede { margin: -10px 0 10px; }
 .items a:hover .nm { text-decoration: underline; text-underline-offset: 3px; }
@@ -217,6 +228,8 @@ button.drop { width: 100%; }
   .ev .x { opacity: 1; }
   .sheet-bg { padding: 0; place-items: end stretch; }
   .sheet { max-height: 85vh; padding: 24px 18px 30px; }
+  .editor { grid-template-columns: 120px 1fr; gap: 18px; }
+  .items .item .edit { opacity: 1; }
   .tiles.small { grid-template-columns: 1fr 1fr; }
   .trip-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; }
       .builder aside { position: static; }

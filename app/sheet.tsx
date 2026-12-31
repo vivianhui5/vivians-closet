@@ -8,7 +8,9 @@ export default function Sheet({
   tools,
   onClose,
   children,
+  narrow = false,
 }: {
+  narrow?: boolean;
   title: React.ReactNode;
   tools?: React.ReactNode;
   onClose: () => void;
@@ -26,7 +28,7 @@ export default function Sheet({
 
   return (
     <div className="sheet-bg" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div className={`sheet${narrow ? " narrow" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <div className="h">
           <span>{title}</span>
           <span className="tools">
