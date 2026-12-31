@@ -86,5 +86,10 @@ function files(): Backend {
 }
 
 const g = globalThis as unknown as { __closetDocs?: Backend };
-export const docs = (): Backend => (g.__closetDocs ??= dbUrl() ? postgres(dbUrl()!) : files());
+export const docs = (): Backend => {
+  // Vercel can't keep files, so there the data has to go to a database.
+  if (!dbUrl() && process.env.VERCEL)
+    throw new Error("No database connected: add Neon under Storage in Vercel, then redeploy.");
+  return (g.__closetDocs ??= dbUrl() ? postgres(dbUrl()!) : files());
+};
 export const usingDatabase = () => Boolean(dbUrl());

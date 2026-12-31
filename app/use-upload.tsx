@@ -39,7 +39,7 @@ export function useUpload() {
       form.append("photo", await shrink(file), file.name.replace(/\.\w+$/, "") + ".jpg");
       try {
         const res = await fetch("/api/pieces", { method: "POST", body: form });
-        const body = await res.json();
+        const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error || "Upload failed.");
       } catch (e) {
         setError((e as Error).message);

@@ -15,7 +15,7 @@ export default function NewSuitcase() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    const json = await res.json();
+    const json = await res.json().catch(() => ({}));
     if (!res.ok) return setError(json.error || "Couldn't create it.");
     router.push(`/packing/${json.id}`);
   };

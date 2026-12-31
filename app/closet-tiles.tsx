@@ -16,8 +16,8 @@ async function send(method: string, body: unknown) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json.error || "Something went wrong.");
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || `Something went wrong (error ${res.status}).`);
   return json as string[];
 }
 

@@ -16,7 +16,7 @@ async function call(id: string, method: string, body?: object) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.error || "Something went wrong.");
+  if (!res.ok) throw new Error(json.error || `Something went wrong (error ${res.status}).`);
   return json;
 }
 
@@ -85,7 +85,7 @@ export default function ReviewList({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name }),
       });
-      if (!res.ok) throw new Error((await res.json()).error || "Couldn't add that category.");
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Couldn't add that category (error ${res.status}).`);
       await call(p.id, "PATCH", { category: name });
     });
   };

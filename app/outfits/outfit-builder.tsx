@@ -55,7 +55,7 @@ export default function OutfitBuilder({
       }),
     });
     if (!res.ok) {
-      setError((await res.json()).error || "Couldn't save.");
+      setError((await res.json().catch(() => ({}))).error || `Couldn't save (error ${res.status}).`);
       return setSaving(false);
     }
     router.refresh();

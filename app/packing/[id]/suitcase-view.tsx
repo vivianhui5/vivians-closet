@@ -40,7 +40,7 @@ export default function SuitcaseView({
     });
     if (!res.ok) {
       setS(before);
-      setError((await res.json()).error || "Couldn't save.");
+      setError((await res.json().catch(() => ({}))).error || `Couldn't save (error ${res.status}).`);
     }
   };
 

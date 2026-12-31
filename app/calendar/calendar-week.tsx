@@ -22,7 +22,7 @@ async function api(url: string, method: string, body?: object) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.error || "Something went wrong.");
+  if (!res.ok) throw new Error(json.error || `Something went wrong (error ${res.status}).`);
   return json;
 }
 

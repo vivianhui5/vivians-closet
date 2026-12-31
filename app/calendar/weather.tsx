@@ -12,6 +12,21 @@ export type DayWeather = { code: number; hi: number; lo: number };
 const KEY = "closet-weather-place";
 const fahrenheit = () => typeof navigator !== "undefined" && /^en-US|^en$/i.test(navigator.language);
 
+// The town for a position (free, no key), e.g. "Cambridge". Rounded so only the rough area is sent.
+async function townAt(lat: number, lon: number): Promise<string> {
+  try {
+    const q = `latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&localityLanguage=en`;
+    const j = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?${q}`).then((r) => r.json());
+    return j.locality || j.city || "Current location";
+  } catch {
+    return "Current location";
+  }
+}
+
+export async function here(lat: number, lon: number): Promise<Place> {
+  return { name: await townAt(lat, lon), lat, lon, auto: true };
+}
+
 export function usePlace() {
   const [place, setPlaceState] = useState<Place | null>(null);
   const [asked, setAsked] = useState(false); // finished trying to find one
@@ -31,8 +46,11 @@ export function usePlace() {
     if (saved && !saved.auto) return setAsked(true);
     if (!navigator.geolocation) return setAsked(true);
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const p = { name: "Current location", lat: pos.coords.latitude, lon: pos.coords.longitude, auto: true };
+      async (pos) => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        // Only look the town up again if we've moved (or never had a name).
+        const near = saved && saved.name !== "Current location" && Math.abs(saved.lat - lat) < 0.05 && Math.abs(saved.lon - lon) < 0.05;
+        const p = near ? { ...saved!, lat, lon } : await here(lat, lon);
         localStorage.setItem(KEY, JSON.stringify(p));
         setPlaceState(p);
         setAsked(true);
@@ -179,7 +197,7 @@ export function PlacePicker({ place, setPlace, asked }: ReturnType<typeof usePla
 
   const useHere = () =>
     navigator.geolocation?.getCurrentPosition(
-      (pos) => pick({ name: "Current location", lat: pos.coords.latitude, lon: pos.coords.longitude, auto: true }),
+      async (pos) => pick(await here(pos.coords.latitude, pos.coords.longitude)),
       () => setEditing(false),
     );
 
