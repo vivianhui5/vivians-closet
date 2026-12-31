@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vivian's Closet: icon options</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #efece7; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #222; padding: 44px 50px 60px; width: 1300px; }
+  h1 { font-size: 22px; font-weight: 400; margin-bottom: 6px; }
+  .lede { color: #666; font-size: 14px; margin-bottom: 34px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 26px; }
+  .opt { background: #fff; padding: 22px 20px 18px; }
+  .opt .big { width: 180px; height: 180px; margin: 0 auto; display: block; border-radius: 40px; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(0,0,0,.35); }
+  .opt .big svg { width: 100%; height: 100%; display: block; }
+  .opt .sm { display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 18px; }
+  .tab { display: flex; align-items: center; gap: 7px; background: #f1f1f1; border-radius: 8px 8px 0 0; padding: 7px 12px; font-size: 12px; color: #333; }
+  .tab svg { width: 16px; height: 16px; border-radius: 3px; }
+  .home { width: 46px; height: 46px; border-radius: 11px; overflow: hidden; }
+  .home svg { width: 100%; height: 100%; }
+  .n { margin-top: 14px; font-size: 15px; }
+  .d { font-size: 13px; color: #777; margin-top: 3px; line-height: 1.45; }
+  .cur { opacity: .9; }
+</style>
+</head>
+<body>
+<h1>App icon options</h1>
+<div class="lede">Each one is shown large, as a browser tab and as a phone home-screen icon. The first is the current hanger.</div>
+<div class="grid" id="g"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 1.12" result="speck"/>
+      <feComposite in="speck" in2="SourceGraphic" operator="in" result="s2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+    </filter>
+    <filter id="grainSoft" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.4 1.1" result="speck"/>
+      <feComposite in="speck" in2="SourceGraphic" operator="in" result="s2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+    </filter>
+    <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d5e22"/><stop offset=".2" stop-color="#ecd38e"/><stop offset=".38" stop-color="#a8813a"/>
+      <stop offset=".55" stop-color="#f6e7ae"/><stop offset=".72" stop-color="#9a7430"/><stop offset="1" stop-color="#dcc07a"/>
+    </linearGradient>
+    <radialGradient id="sky" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#cfe2fb"/><stop offset=".6" stop-color="#7fa8e6"/><stop offset="1" stop-color="#4169b8"/></radialGradient>
+    <radialGradient id="pearl" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#e3c983"/><stop offset="1" stop-color="#9c7a36"/></radialGradient>
+    <path id="heart" d="M12 21.2s-9-5.6-10.8-11.3C0 5.8 2.6 1.6 6.7 1.6c2.5 0 4.3 1.5 5.3 3.4 1-1.9 2.8-3.4 5.3-3.4 4.1 0 6.7 4.2 5.5 8.3C21 15.6 12 21.2 12 21.2z"/>
+  </defs>
+</svg>
+
+<script>
+const H = (x, y, s, fill, extra = "") => `<use href="#heart" transform="translate(${x} ${y}) scale(${s})" fill="${fill}" ${extra}/>`;
+const icons = [
+  ["Current: hanger", "What you have now.", `
+    <rect width="180" height="180" fill="#f4f2ee"/>
+    <g transform="scale(2.8125)" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27.5 17.5a4.5 4.5 0 1 1 4.5 4.5v4"/><path d="M32 26 10.5 41.5q-2 1.8.8 2.5h41.4q2.8-.7.8-2.5Z"/></g>`],
+
+  ["Riso heart", "From the LOVE print: grainy French-blue paper, a bold white V and a red heart printed over it.", `
+    <rect width="180" height="180" fill="#4169b8" filter="url(#grain)"/>
+    <path d="M38 34h30l22 78 22-78h30l-38 112h-28z" fill="#fbf8f1" filter="url(#grainSoft)"/>
+    <g style="mix-blend-mode:multiply">${H(40, 46, 4.2, "#ef4a2c", 'opacity=".93" filter="url(#grainSoft)"')}</g>`],
+
+  ["Gilded monogram", "From the museum frames: a carved gold frame on blush, with an italic blue V inside.", `
+    <rect width="180" height="180" fill="#f3e2dd"/>
+    <rect x="22" y="22" width="136" height="136" fill="url(#gilt)"/>
+    <rect x="22" y="22" width="136" height="136" fill="none" stroke="#6f5420" stroke-width="1.5"/>
+    ${Array.from({length: 26}, (_, i) => { const t = i / 26 * 4, side = Math.floor(t), f = t - side, p = 26 + f * 128; const [x, y] = [[p, 26], [154, p], [180 - p, 154], [26, 180 - p]][side]; return `<circle cx="${x}" cy="${y}" r="2.4" fill="url(#pearl)"/>`; }).join("")}
+    <rect x="38" y="38" width="104" height="104" fill="#fbf6ea" stroke="#8a6a2a" stroke-width="1.5"/>
+    <text x="90" y="124" text-anchor="middle" font-family="Didot, 'Bodoni 72', Georgia, serif" font-style="italic" font-size="92" fill="#4169b8">V</text>`],
+
+  ["Rotunda", "From the dome: cream and gold ribs radiating out to a sky-blue skylight, with a small heart in the middle.", `
+    <rect width="180" height="180" fill="#f8f1e4"/>
+    <circle cx="90" cy="90" r="78" fill="#efe1c6"/>
+    <circle cx="90" cy="90" r="78" fill="none" stroke="#c9a658" stroke-width="2"/>
+    ${Array.from({length: 28}, (_, i) => { const a = i / 28 * Math.PI * 2; return `<circle cx="${90 + 70 * Math.cos(a)}" cy="${90 + 70 * Math.sin(a)}" r="3" fill="url(#pearl)"/>`; }).join("")}
+    ${Array.from({length: 16}, (_, i) => { const a = i / 16 * Math.PI * 2; return `<line x1="${90 + 30 * Math.cos(a)}" y1="${90 + 30 * Math.sin(a)}" x2="${90 + 62 * Math.cos(a)}" y2="${90 + 62 * Math.sin(a)}" stroke="#c9a658" stroke-width="2.2"/>`; }).join("")}
+    ${Array.from({length: 16}, (_, i) => { const a = (i + .5) / 16 * Math.PI * 2; return `<rect x="-3" y="-3" width="6" height="6" transform="translate(${90 + 47 * Math.cos(a)} ${90 + 47 * Math.sin(a)}) rotate(45)" fill="#e9c9c4"/>`; }).join("")}
+    <circle cx="90" cy="90" r="28" fill="url(#sky)" stroke="#b8975a" stroke-width="3"/>
+    ${H(80, 81, .85, "#fff")}`],
+
+  ["Vintage print", "From the old photos: a deckle-edged cream print, slightly tilted, with a blue heart on it.", `
+    <rect width="180" height="180" fill="#e9dfcf"/>
+    <g transform="rotate(-6 90 90)">
+      <path d="${(() => { let d = "M34 30"; const step = 6; for (let x = 34; x < 146; x += step) d += `q${step/2} -3 ${step} 0`; for (let y = 30; y < 150; y += step) d += `q3 ${step/2} 0 ${step}`; for (let x = 146; x > 34; x -= step) d += `q${-step/2} 3 ${-step} 0`; for (let y = 150; y > 30; y -= step) d += `q-3 ${-step/2} 0 ${-step}`; return d + "z"; })()}" fill="#fffaf0" style="filter: drop-shadow(0 4px 5px rgba(80,60,30,.35))"/>
+      <rect x="46" y="42" width="88" height="88" fill="#4169b8" filter="url(#grain)"/>
+      ${H(66, 63, 2, "#fbf8f1")}
+    </g>`],
+
+  ["Pearl wreath", "Blue enamel ringed with gold pearls, with the red riso heart in the centre. The most jewel-like.", `
+    <rect width="180" height="180" fill="#4169b8" filter="url(#grain)"/>
+    ${Array.from({length: 30}, (_, i) => { const a = i / 30 * Math.PI * 2; return `<circle cx="${90 + 62 * Math.cos(a)}" cy="${90 + 62 * Math.sin(a)}" r="5.2" fill="url(#pearl)"/>`; }).join("")}
+    ${H(54, 56, 3, "#ef4a2c", 'filter="url(#grainSoft)"')}`],
+
+  ["Cameo dress", "A little dress silhouette in a gilt oval, like a locket. The most 'closet' of the set.", `
+    <rect width="180" height="180" fill="#f6e7e3"/>
+    <ellipse cx="90" cy="90" rx="58" ry="72" fill="url(#gilt)"/>
+    <ellipse cx="90" cy="90" rx="50" ry="64" fill="#4169b8" filter="url(#grain)"/>
+    <path d="M78 44c4 6 20 6 24 0l6 4-6 22c10 14 22 38 26 56H52c4-18 16-42 26-56l-6-22z" fill="#fbf8f1"/>
+    <path d="M80 70h20" stroke="#ef4a2c" stroke-width="5" stroke-linecap="round"/>`],
+
+  ["Simple heart", "Closest to today's logo: the outlined heart from the wordmark, in white on riso blue with a fine gold rule. Quiet and clean.", `
+    <rect width="180" height="180" fill="#4169b8" filter="url(#grain)"/>
+    <rect x="16" y="16" width="148" height="148" fill="none" stroke="#e3cf98" stroke-width="2"/>
+    <use href="#heart" transform="translate(46 50) scale(3.65)" fill="none" stroke="#fbf8f1" stroke-width="1.5" stroke-linejoin="round"/>`],
+];
+document.getElementById("g").innerHTML = icons.map(([n, d, svg], i) => {
+  const s = `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+  return `<div class="opt${i ? '' : ' cur'}"><div class="big">${s}</div>
+    <div class="sm"><div class="tab">${s}<span>Vivian's Closet</span></div><div class="home">${s}</div></div>
+    <div class="n">${i ? i + ' · ' : ''}${n}</div><div class="d">${d}</div></div>`;
+}).join("");
+</script>
+</body>
+</html>
