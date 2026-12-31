@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wardrobe icon variations</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #efece7; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #222; padding: 40px 50px 50px; width: 1300px; }
+  h1 { font-size: 22px; font-weight: 400; margin-bottom: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .opt { background: #fff; padding: 22px 20px 18px; }
+  .big { width: 180px; height: 180px; margin: 0 auto; border-radius: 40px; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(0,0,0,.35); }
+  svg { width: 100%; height: 100%; display: block; }
+  .sm { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 16px; }
+  .tab { display: flex; align-items: center; gap: 7px; background: #f1f1f1; border-radius: 8px 8px 0 0; padding: 7px 12px; font-size: 12px; }
+  .tab svg { width: 16px; height: 16px; border-radius: 3px; }
+  .home { width: 46px; height: 46px; border-radius: 11px; overflow: hidden; }
+  .n { margin-top: 14px; font-size: 15px; } .d { font-size: 13px; color: #777; margin-top: 3px; line-height: 1.45; }
+</style></head><body>
+<h1>Wardrobe icon: blue with a white outline</h1>
+<div class="grid" id="g"></div>
+<script>
+const B = "#4169b8", R = "#ef4a2c", W = "#fbf8f1";
+const heart = "M12 21.2s-9-5.6-10.8-11.3C0 5.8 2.6 1.6 6.7 1.6c2.5 0 4.3 1.5 5.3 3.4 1-1.9 2.8-3.4 5.3-3.4 4.1 0 6.7 4.2 5.5 8.3C21 15.6 12 21.2 12 21.2z";
+const H = (x, y, s, f = R) => `<path d="${heart}" transform="translate(${x} ${y}) scale(${s})" fill="${f}"/>`;
+const icons = [
+  ["G1 · Simple", "The same wardrobe as G, in a white line on blue, with the red heart handle.",
+    `<rect width="180" height="180" fill="${B}"/><g fill="none" stroke="${W}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 40h80v102H50z"/><path d="M90 40v102"/><path d="M54 142v10M126 142v10"/><path d="M44 40h92"/></g>${H(80.5, 84, .8)}`],
+  ["G2 · Bigger", "The wardrobe fills more of the icon, so there's less empty blue and it reads better small.",
+    `<rect width="180" height="180" fill="${B}"/><g fill="none" stroke="${W}" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 30h100v118H40z"/><path d="M90 30v118"/><path d="M46 148v12M134 148v12"/><path d="M32 30h116"/></g>${H(79, 82, .92)}`],
+  ["G3 · Arched top", "A rounded, armoire-style top and little feet, so it feels more like an antique wardrobe.",
+    `<rect width="180" height="180" fill="${B}"/><g fill="none" stroke="${W}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M42 148V56q0-26 48-30 48 4 48 30v92z"/><path d="M90 27v121"/><path d="M48 148v12M132 148v12"/><path d="M60 64q0-14 22-17M120 64q0-14-22-17"/></g>${H(79, 88, .92)}`],
+  ["G4 · Open door", "One door swung open with a tiny hanger inside. A bit more playful.",
+    `<rect width="180" height="180" fill="${B}"/><g fill="none" stroke="${W}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M52 34h76v114H52z"/><path d="M90 34v114"/><path d="M90 34 62 44v114l28-10"/><path d="M58 148v10M122 148v10"/><path d="M106 60a4 4 0 1 1 4 4v4l-10 9h20l-10-9"/></g>${H(66, 92, .75)}`],
+];
+document.getElementById("g").innerHTML = icons.map(([n, d, svg]) => {
+  const s = `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+  return `<div class="opt"><div class="big">${s}</div><div class="sm"><div class="tab">${s}<span>Vivian's Closet</span></div><div class="home">${s}</div></div><div class="n">${n}</div><div class="d">${d}</div></div>`;
+}).join("");
+</script></body></html>
