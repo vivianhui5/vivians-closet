@@ -19,6 +19,8 @@ export default function OutfitModal({
   event?: { id: string; date: string; label: string };
   suitcase?: { id: string; name: string; pieceIds: string[] };
   planDate?: string;
+  start?: string[];
+  replaceId?: string;
 }) {
   return (
     <Sheet title={title} onClose={onClose} wide>

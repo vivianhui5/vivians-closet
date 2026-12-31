@@ -54,10 +54,9 @@ export default function CalendarWeek({
   useEffect(() => setEntries(initial), [initial]);
   const [dragging, setDragging] = useState<string | null>(null);
   const [dropAt, setDropAt] = useState<{ key: string; index: number } | null>(null);
-  const [adding, setAdding] = useState<string | null>(null); // day (or BANK) we're adding an outfit to
   const [open, setOpen] = useState<CalEvent | null>(null);
-  // The outfit builder modal: a new outfit for a day, or an existing one to edit.
-  const [building, setBuilding] = useState<{ planDate?: string; outfit?: Outfit; event?: CalEvent } | null>(null);
+  // The outfit builder: a new outfit for a day, or a change to one day's outfit (only that day changes).
+  const [building, setBuilding] = useState<{ planDate?: string; event?: CalEvent; start?: string[] } | null>(null);
   const [error, setError] = useState("");
 
   const looks = new Map(outfits.map((o) => [o.id, o]));
@@ -200,7 +199,7 @@ export default function CalendarWeek({
                 </div>
               ))}
               {line(d, rest.length)}
-              <button className="g link add" onClick={() => setAdding(d)}>
+              <button className="g link add" onClick={() => setBuilding({ planDate: d })}>
                 + Outfit
               </button>
             </section>
@@ -220,42 +219,13 @@ export default function CalendarWeek({
         </div>
         <div className="bank-row">
           {listFor(BANK).map(entry)}
-          <button className="tile" onClick={() => setAdding(BANK)}>
+          <button className="tile" onClick={() => setBuilding({ planDate: BANK })}>
             <div className="cover one">
               <div className="empty">+ Outfit</div>
             </div>
           </button>
         </div>
       </section>
-
-      {adding !== null && (
-        <Sheet title={`Add an outfit · ${dayName(adding)}`} onClose={() => setAdding(null)}>
-          <div className="tiles small">
-            <button
-              className="tile"
-              onClick={() => {
-                setBuilding({ planDate: adding });
-                setAdding(null);
-              }}
-            >
-              <Cover pieces={[]} empty="+ New outfit" />
-            </button>
-            {outfits.map((o) => (
-              <button
-                key={o.id}
-                className="tile"
-                onClick={() => {
-                  const date = adding;
-                  setAdding(null);
-                  run(() => api("/api/events", "POST", { date, outfitId: o.id }));
-                }}
-              >
-                <Cover all pieces={o.pieces} empty="No pieces" />
-              </button>
-            ))}
-          </div>
-        </Sheet>
-      )}
 
       {open && (
         <EntrySheet
@@ -272,7 +242,7 @@ export default function CalendarWeek({
           }}
           onBuild={() => {
             const outfit = open.outfitId ? looks.get(open.outfitId) : undefined;
-            setBuilding(outfit ? { outfit } : { event: open });
+            setBuilding({ event: open, start: outfit?.pieceIds });
             setOpen(null);
           }}
         />
@@ -280,12 +250,13 @@ export default function CalendarWeek({
 
       {building && (
         <OutfitModal
-          title={building.outfit ? "Edit outfit" : `New outfit · ${dayName(building.event?.date ?? building.planDate ?? "")}`}
+          title={`${building.start ? "Change outfit" : "New outfit"} · ${dayName(building.event?.date ?? building.planDate ?? "")}`}
           onClose={() => setBuilding(null)}
           pieces={closet}
           categories={categories}
-          outfit={building.outfit}
           planDate={building.planDate}
+          start={building.start}
+          replaceId={building.event?.outfitId ?? undefined}
           event={building.event && { id: building.event.id, date: building.event.date, label: building.event.title || dayName(building.event.date) }}
         />
       )}
@@ -293,7 +264,7 @@ export default function CalendarWeek({
   );
 }
 
-// Open an outfit on the calendar: label it, swap the outfit, move it (handy on a phone), or remove it.
+// Open an outfit on the calendar: label it, change its pieces, move it (handy on a phone), or remove it.
 function EntrySheet({
   ev,
   outfits,
@@ -309,6 +280,7 @@ function EntrySheet({
   onSave: (patch: Partial<CalEvent>) => void;
   onRemove: () => void;
 }) {
+  const current = outfits.find((o) => o.id === ev.outfitId);
   const [title, setTitle] = useState(ev.title);
   const [date, setDate] = useState(ev.date);
   const close = () => {
@@ -349,25 +321,16 @@ function EntrySheet({
       <div className="sec-h">
         <span>Outfit</span>
         <button className="g link" onClick={onBuild}>
-          {ev.outfitId ? "Edit this outfit" : "New outfit"}
+          {current ? "Change outfit" : "New outfit"}
         </button>
       </div>
-      <div className="tiles small">
-        {outfits.map((o) => (
-          <button
-            key={o.id}
-            className={`tile${o.id === ev.outfitId ? " cur" : ""}`}
-            onClick={() => (o.id === ev.outfitId ? close() : onSave({ outfitId: o.id }))}
-          >
-            <Cover all pieces={o.pieces} empty="No pieces" />
-            {o.id === ev.outfitId && (
-              <div className="row">
-                <span className="g">Wearing</span>
-              </div>
-            )}
+      {current && (
+        <div className="tiles small">
+          <button className="tile" onClick={onBuild} aria-label="Change this outfit">
+            <Cover all pieces={current.pieces} empty="No pieces" />
           </button>
-        ))}
-      </div>
+        </div>
+      )}
     </Sheet>
   );
 }

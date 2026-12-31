@@ -417,3 +417,4 @@ body::before { content: ""; display: block; height: 12px; background: var(--grai
 @media (max-width: 760px) {
   .day, .day:first-child { border-left: none; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
 }
+.entry-edit .tools { display: flex; gap: 20px; white-space: nowrap; }

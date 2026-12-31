@@ -26,9 +26,9 @@ export default function SuitcaseView({
   const router = useRouter();
   const [s, setS] = useState(suitcase);
   useEffect(() => setS(suitcase), [suitcase]); // pick up outfits made in the modal
-  const [picking, setPicking] = useState<"outfits" | "pieces" | null>(null);
+  const [picking, setPicking] = useState<"pieces" | null>(null);
   const [error, setError] = useState("");
-  const [building, setBuilding] = useState<{ outfit?: Outfit } | null>(null);
+  const [building, setBuilding] = useState<{ outfit?: Outfit } | null>(null); // outfit: change that one, in this suitcase only;
 
   const save = async (patch: Partial<Suitcase>) => {
     const before = s;
@@ -114,13 +114,13 @@ export default function SuitcaseView({
         <span>
           Outfits <span className="g">{looks.length}</span>
         </span>
-        <button className="g link" onClick={() => setPicking("outfits")}>
+        <button className="g link" onClick={() => setBuilding({})}>
           Add outfit
         </button>
       </div>
       {looks.length === 0 ? (
         <div className="tiles small">
-          <button className="tile" onClick={() => setPicking("outfits")}>
+          <button className="tile" onClick={() => setBuilding({})}>
             <div className="cover one">
               <div className="empty">+ Add outfit</div>
             </div>
@@ -197,44 +197,14 @@ export default function SuitcaseView({
         </div>
       )}
 
-      {picking === "outfits" && (
-        <Sheet title="Add outfit" onClose={() => setPicking(null)}>
-          <div className="tiles small">
-            <button
-              className="tile"
-              onClick={() => {
-                setPicking(null);
-                setBuilding({});
-              }}
-            >
-              <div className="cover one">
-                <div className="empty">+ New outfit</div>
-              </div>
-            </button>
-            {outfits.map((o) => {
-              const on = s.outfitIds.includes(o.id);
-              return (
-                <button key={o.id} className={`tile${on ? " cur" : ""}`} onClick={() => toggle("outfitIds", o.id)}>
-                  <Cover all pieces={o.pieces} empty="No pieces" />
-                  {on && (
-                    <div className="row">
-                      <span className="g">In suitcase</span>
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </Sheet>
-      )}
-
       {building && (
         <OutfitModal
-          title={building.outfit ? "Edit outfit" : `New outfit · ${s.name}`}
+          title={`${building.outfit ? "Change outfit" : "New outfit"} · ${s.name}`}
           onClose={() => setBuilding(null)}
           pieces={closet}
           categories={categories}
-          outfit={building.outfit}
+          start={building.outfit?.pieceIds}
+          replaceId={building.outfit?.id}
           suitcase={{ id: s.id, name: s.name, pieceIds: s.pieceIds }}
         />
       )}

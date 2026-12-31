@@ -16,9 +16,13 @@ export default function OutfitBuilder({
   event,
   suitcase,
   planDate,
+  start,
+  replaceId,
   onDone,
 }: {
   planDate?: string;
+  start?: string[]; // pieces to begin with when changing a day's or a suitcase's outfit
+  replaceId?: string; // the outfit being changed there; saving swaps it out in that one spot
   onDone: () => void; // called after saving or deleting
   pieces: Piece[];
   categories: string[];
@@ -28,7 +32,7 @@ export default function OutfitBuilder({
 }) {
   const router = useRouter();
   const byId = useMemo(() => new Map(pieces.map((p) => [p.id, p])), [pieces]);
-  const [chosen, setChosen] = useState<string[]>(outfit?.pieceIds.filter((id) => byId.has(id)) ?? []);
+  const [chosen, setChosen] = useState<string[]>((outfit?.pieceIds ?? start ?? []).filter((id) => byId.has(id)));
   const IN_SUITCASE = "In suitcase";
   const packable = suitcase ? pieces.filter((p) => suitcase.pieceIds.includes(p.id)) : [];
   const [filter, setFilter] = useState<string>(packable.length ? IN_SUITCASE : "All");
@@ -54,6 +58,7 @@ export default function OutfitBuilder({
         eventId: event?.id,
         suitcaseId: outfit ? undefined : suitcase?.id,
         planDate: outfit ? undefined : planDate,
+        replaceId: outfit ? undefined : replaceId,
       }),
     });
     if (!res.ok) {
