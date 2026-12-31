@@ -165,9 +165,9 @@ button.drop { width: 100%; }
 .day .add { padding: 2px 0; }
 .bank { margin-top: 50px; padding-bottom: 10px; transition: background .15s; }
 .bank .sec-h { margin-top: 0; }
-.bank-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px 14px; }
+.bank-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px 14px; align-items: start; }
 .bank-row .entry { margin-bottom: 0; }
-.bank-row .tile .cover { aspect-ratio: 1; }
+.bank-row .tile .cover { aspect-ratio: 3/4; }
 .entry-edit { display: grid; grid-template-columns: minmax(0, 1fr) 220px auto; gap: 24px; align-items: end; margin-bottom: 10px; }
 .entry-edit .field { display: flex; align-items: baseline; gap: 10px; }
 .entry-edit .field .g { flex: none; }
