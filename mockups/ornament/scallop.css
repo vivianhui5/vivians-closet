@@ -1,0 +1,17 @@
+:root { --gold: #b8975a; --gold-lt: #e3d3a8; --gold-grad: linear-gradient(90deg, #c9ad72, #e6d6a6 30%, #b08d4f 60%, #dcc58f); }
+/* SCALLOP: scalloped hems on every cover, a blue scallop trim under the nav, gold hairlines */
+body { background: #fffdf9; }
+.nav { position: relative; padding-bottom: 26px; }
+.nav::after { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 0.5H20A10 9 0 0 1 0 0.5Z' fill='%23dfe7f6'/%3E%3Cpath d='M20 0.5A10 9 0 0 1 0 0.5' fill='none' stroke='%234169b8' stroke-opacity='.6'/%3E%3C/svg%3E") 0 0/20px 10px repeat-x; }
+  background: radial-gradient(circle at 10px 0, transparent 7px, var(--blue) 7.6px, var(--blue) 8.6px, transparent 9.2px) 0 0/20px 12px repeat-x; opacity: .55; }
+.nav::before { content: ""; position: absolute; left: 40px; right: 40px; bottom: 10px; height: 1px; background: var(--gold-grad); }
+main { padding-top: 34px; }
+.tiles.closet .cover, .items .ph, .entry .cover {
+  -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom/16px 8px repeat-x;
+          mask: linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom/16px 8px repeat-x; }
+.tiles .row { border-top: 1px solid var(--gold-lt); padding-top: 9px; margin-top: 8px; }
+.h .title { font-family: "Didot", "Bodoni 72", Georgia, serif; font-style: italic; }
+.nav .logo .heart { color: var(--gold); }
+.add-cat { border-top: none; background: radial-gradient(circle at 6px 0, transparent 4px, var(--gold) 4.5px, var(--gold) 5.3px, transparent 5.8px) 0 0/12px 7px repeat-x; }
+.cat .list { border-right: 1px solid var(--gold-lt); }

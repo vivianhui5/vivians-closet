@@ -1,0 +1,16 @@
+:root { --gold: #b8975a; --gold-lt: #e3d3a8; --gold-grad: linear-gradient(90deg, #c9ad72, #e6d6a6 30%, #b08d4f 60%, #dcc58f); }
+/* GOLD FRAME: ivory ground, every photo matted in a fine gold double frame, gold-and-blue ornament rules */
+body { background: #fbf8f1; }
+.ph, .cover .blank, .cover .empty { background: #f4efe5; }
+.tiles.closet .cover, .items .ph, .entry .cover { padding: 6px; background: linear-gradient(#f4efe5,#f4efe5) content-box, #fff; outline: 1px solid var(--gold); outline-offset: 0; box-shadow: inset 0 0 0 1px #fff, inset 0 0 0 2px var(--gold-lt); }
+.tiles.closet .cover { gap: 3px; }
+.nav { padding-bottom: 22px; position: relative; }
+.nav::after { content: "♡"; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); color: var(--blue); background: #fbf8f1; padding: 0 14px; font-size: 13px; }
+.nav::before { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 3px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold-lt); }
+main { padding-top: 46px; }
+.h .title { font-family: "Didot", "Bodoni 72", Georgia, serif; font-style: italic; letter-spacing: .005em; }
+.h .title .g { font-family: var(--sans); font-style: normal; color: var(--gold); }
+.tiles .row span.g { color: var(--gold); }
+.nav .logo .heart { color: var(--gold); }
+.add-cat { border-top: 1px solid var(--gold-lt); }
+.cat .list .on::before { content: "♡ "; color: var(--gold); }

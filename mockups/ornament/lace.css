@@ -1,0 +1,17 @@
+:root { --gold: #b8975a; --gold-lt: #e3d3a8; --gold-grad: linear-gradient(90deg, #c9ad72, #e6d6a6 30%, #b08d4f 60%, #dcc58f); }
+/* LACE: a faint blue damask ground, an eyelet lace trim under the nav and on each cover's hem */
+body { background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%234169b8' fill-opacity='.04'%3E%3Cellipse cx='28' cy='22' rx='2.2' ry='5'/%3E%3Cellipse cx='28' cy='34' rx='2.2' ry='5'/%3E%3Cellipse cx='22' cy='28' rx='5' ry='2.2'/%3E%3Cellipse cx='34' cy='28' rx='5' ry='2.2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='56' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='56' r='1.6'/%3E%3Ccircle cx='56' cy='56' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+.nav { position: relative; padding-bottom: 40px; }
+.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 2H28' stroke='%23b8975a' stroke-width='1'/%3E%3Cpath d='M0 5H28V9A14 12 0 0 1 0 9Z' fill='%23fff' stroke='%234169b8' stroke-opacity='.55' stroke-width='1'/%3E%3Ccircle cx='14' cy='11' r='2.4' fill='none' stroke='%234169b8' stroke-opacity='.6'/%3E%3Ccircle cx='5' cy='8' r='1' fill='%234169b8' fill-opacity='.5'/%3E%3Ccircle cx='23' cy='8' r='1' fill='%234169b8' fill-opacity='.5'/%3E%3C/svg%3E") 0 0/28px 22px repeat-x; }
+main { padding-top: 30px; }
+.tiles.closet a, .items .item { position: relative; }
+.tiles.closet .cover { position: relative; }
+.tiles.closet a .cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M0 0H14A7 7 0 0 1 0 0Z' fill='%23f2f1ef'/%3E%3Ccircle cx='7' cy='3' r='1.3' fill='%23fff'/%3E%3C/svg%3E") 0 0/14px 10px repeat-x; }
+.tiles .row { margin-top: 18px; }
+.h .title { font-family: "Didot", "Bodoni 72", Georgia, serif; font-style: italic; }
+.nav .logo .heart { color: var(--gold); }
+main { background: transparent; }
+.add-cat { border-top: 1px solid var(--gold-lt); }
