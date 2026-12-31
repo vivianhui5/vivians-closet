@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { isCategory } from "@/lib/category-store";
 import { frontView } from "@/lib/gemini";
-import { deletePiece, getPiece, IMAGES, saveImage, updatePiece } from "@/lib/store";
+import { deleteFile, mimeOf, readFile, saveFile } from "@/lib/blobs";
+import { shrinkView } from "@/lib/images";
+import { deletePiece, getPiece, updatePiece } from "@/lib/store";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -35,19 +35,15 @@ export async function POST(req: Request, { params }: Ctx) {
   const { id } = await params;
   const piece = await getPiece(id);
   if (!piece) return NextResponse.json({ error: "Not found." }, { status: 404 });
-  const data = await fs.readFile(path.join(IMAGES, piece.original));
-  const mimeType = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif" }[
-    piece.original.split(".").pop() ?? "jpg"
-  ] ?? "image/jpeg";
   try {
+    const data = await readFile(piece.original);
     const text = typeof note === "string" ? note.trim().slice(0, 300) : "";
-    const previous = text && piece.image
-      ? { data: await fs.readFile(path.join(IMAGES, piece.image)), mimeType: "image/png" }
-      : undefined;
-    const view = await frontView(data, mimeType, piece.category, text ? { note: text, previous } : undefined);
-    const image = `${id}-${Date.now().toString(36)}.png`;
-    await saveImage(image, view.data);
-    if (piece.image) await fs.rm(path.join(IMAGES, piece.image), { force: true });
+    const previous =
+      text && piece.image ? { data: await readFile(piece.image), mimeType: mimeOf(piece.image) } : undefined;
+    const made = await frontView(data, mimeOf(piece.original), piece.category, text ? { note: text, previous } : undefined);
+    const view = await shrinkView(made.data);
+    const image = await saveFile(`${id}-${Date.now().toString(36)}.${view.ext}`, view.data, view.mimeType);
+    await deleteFile(piece.image);
     return NextResponse.json(await updatePiece(id, { image, error: undefined }));
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 502 });

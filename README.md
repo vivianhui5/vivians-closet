@@ -21,20 +21,21 @@ Open http://localhost:3000 and log in (password: `password`, or whatever `APP_PA
 | `GEMINI_API_KEY` | From https://aistudio.google.com/apikey (billing must be on, ~3–4¢ per photo) |
 | `APP_PASSWORD` | Login password, `password` by default |
 | `GEMINI_IMAGE_MODEL` | `gemini-nano-banana-3` by default; `gemini-3-pro-image` for higher quality |
-| `DATA_DIR` | Where photos and data are kept, `./data` by default |
+| `DATA_DIR` | Local only: where photos and data are kept, `./data` by default |
+| `BLOB_READ_WRITE_TOKEN` | Set automatically on Vercel when you connect a Blob store: photos go there |
+| `DATABASE_URL` | Set automatically on Vercel when you connect Neon: closet data goes there |
 
-## Deploy on Render
+Without the last two, everything is kept in `data/` on your computer.
 
-The app keeps photos and data on disk and polishes photos in the background, so it needs an always-on server with a disk (Render's Starter plan or higher, not the free plan).
+## Deploy on Vercel (free)
 
-1. On render.com: **New → Web Service**, connect this GitHub repo.
-2. **Build command:** `npm install && npm run build` · **Start command:** `npm start`
-3. **Instance type:** Starter.
-4. **Disks → Add disk:** mount path `/var/data`, size 5 GB.
-5. **Environment:** `GEMINI_API_KEY` = your key, `APP_PASSWORD` = your password, `DATA_DIR` = `/var/data`.
-6. Deploy. Every push to `main` redeploys; the disk keeps your closet.
+1. vercel.com → **Add New → Project** → import this GitHub repo → **Deploy** (Hobby plan).
+2. In the project: **Storage → Create → Blob** → connect it to the project.
+3. **Storage → Create → Neon (Postgres)**, free plan → connect it to the project.
+4. **Settings → Environment Variables:** add `GEMINI_API_KEY` and `APP_PASSWORD`.
+5. **Deployments → Redeploy** so it picks up the new settings.
 
-Cost: about $7/month for the server plus $0.25/GB/month for the disk (1,000 pieces ≈ 3–6 GB ≈ $1–2), and Gemini at ~3–4¢ per photo when you add it.
+Every push to `main` redeploys. Free limits that matter: 1 GB of photos (~0.4 MB per piece, so ~2,500 pieces) and 10 GB of photo viewing a month. Photos are stored at long random URLs, so they're unlisted rather than password-protected.
 
 ## Where things live
 

@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { IMAGES } from "@/lib/store";
+import { IMAGES } from "@/lib/blobs";
 
 export const runtime = "nodejs";
 

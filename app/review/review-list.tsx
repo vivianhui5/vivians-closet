@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cleanName, slug } from "@/lib/categories";
+import { fileUrl } from "@/lib/file-url";
 import type { Piece } from "@/lib/store";
 import CategorySelect from "../category-select";
 import { hasFiles, useUpload } from "../use-upload";
@@ -163,12 +164,12 @@ export default function ReviewList({
                 {p.image && b !== "redo" ? (
                   <div className="ph">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/files/${p.image}`} alt={p.name} />
+                    <img src={fileUrl(p.image)} alt={p.name} />
                   </div>
                 ) : (
                   <div className={`ph raw${working || b === "redo" ? " working" : ""}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/files/${p.original}`} alt="" />
+                    <img src={fileUrl(p.original)} alt="" />
                     {(working || b === "redo") && <div className="bar" />}
                   </div>
                 )}

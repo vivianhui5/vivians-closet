@@ -192,35 +192,45 @@ export default function ClosetTiles({
             </div>
           );
         })}
+        {!arranging &&
+          (adding ? (
+            <form className="cover one new-trip" onSubmit={add}>
+              <div>
+                <label className="field">
+                  <input
+                    autoFocus
+                    value={name}
+                    placeholder="Category name"
+                    maxLength={30}
+                    onChange={(e) => (setName(e.target.value), setError(""))}
+                    onKeyDown={(e) => e.key === "Escape" && (setAdding(false), setName(""), setError(""))}
+                  />
+                </label>
+                {error && <span className="err">{error}</span>}
+                <div className="actions">
+                  <button type="submit" className="u">
+                    Add
+                  </button>
+                  <button type="button" className="g" onClick={() => (setAdding(false), setName(""), setError(""))}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </form>
+          ) : (
+            <button className="tile" onClick={() => setAdding(true)}>
+              <div className="cover one">
+                <div className="empty">+ Add category</div>
+              </div>
+            </button>
+          ))}
       </div>
 
       <div className="add-cat">
-        {adding ? (
-          <form onSubmit={add}>
-            <input
-              autoFocus
-              value={name}
-              placeholder="Category name"
-              maxLength={30}
-              onChange={(e) => (setName(e.target.value), setError(""))}
-              onKeyDown={(e) => e.key === "Escape" && (setAdding(false), setName(""), setError(""))}
-            />
-            <button type="submit">Add</button>
-            <button type="button" className="g" onClick={() => (setAdding(false), setName(""), setError(""))}>
-              Cancel
-            </button>
-          </form>
-        ) : (
-          <>
-            <button className="g link" onClick={() => setAdding(true)}>
-              + Add category
-            </button>
-            <button className="g link" onClick={() => (setArranging(!arranging), setError(""))}>
-              {arranging ? <span className="ink">Done arranging</span> : "Arrange"}
-            </button>
-          </>
-        )}
-        {error && <span className="err">{error}</span>}
+        <button className="g link" onClick={() => (setArranging(!arranging), setError(""))}>
+          {arranging ? <span className="ink">Done arranging</span> : "Arrange"}
+        </button>
+        {error && !adding && <span className="err">{error}</span>}
       </div>
     </main>
   );

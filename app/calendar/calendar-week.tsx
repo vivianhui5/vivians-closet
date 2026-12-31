@@ -21,6 +21,14 @@ async function api(url: string, method: string, body?: object) {
   return json;
 }
 
+// Usual start times for common events.
+const USUAL: [RegExp, string][] = [
+  [/\bwork\b/i, "09:00"],
+  [/\bdinner\b/i, "18:00"],
+  [/\b(going|go|night) out\b/i, "20:00"],
+];
+const usualTime = (title: string) => USUAL.find(([re]) => re.test(title))?.[1] ?? "";
+
 const range = (start: string) => {
   const end = addDays(start, 6);
   const a = fmt(start, { month: "long", day: "numeric" });
@@ -145,10 +153,25 @@ export default function CalendarWeek({
                   onKeyDown={(e) => e.key === "Escape" && setAdding(null)}
                 >
                   <label className="field">
-                    <input name="title" placeholder="Event, e.g. Dinner" autoFocus maxLength={60} />
+                    <input
+                      name="title"
+                      placeholder="Event, e.g. Dinner"
+                      autoFocus
+                      maxLength={60}
+                      onChange={(e) => {
+                        // Fill in a usual time for common events, unless you've set one yourself.
+                        const time = e.currentTarget.form?.elements.namedItem("time") as HTMLInputElement | null;
+                        if (time && !time.dataset.touched) time.value = usualTime(e.currentTarget.value);
+                      }}
+                    />
                   </label>
                   <label className="field">
-                    <input name="time" type="time" aria-label="Time (optional)" />
+                    <input
+                      name="time"
+                      type="time"
+                      aria-label="Time (optional)"
+                      onChange={(e) => (e.currentTarget.dataset.touched = e.currentTarget.value ? "1" : "")}
+                    />
                   </label>
                   <div className="actions">
                     <button type="submit">Add</button>

@@ -6,7 +6,7 @@ import PieceImage from "../piece-image";
 
 export const dynamic = "force-dynamic";
 
-const RECENT = 30; // days that count as "worn lately"
+const RECENT = 60; // days that count as "worn lately"
 
 const ago = (date: string, today: string) => {
   const days = Math.round((parse(today).getTime() - parse(date).getTime()) / 86_400_000);

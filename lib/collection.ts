@@ -1,49 +1,42 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import { DATA_DIR } from "./paths";
 import { randomUUID } from "node:crypto";
+import { docs, type Doc } from "./docs";
 
-// A tiny JSON-file collection (data/<name>.json) with serialised, atomic writes.
-export function collection<T extends { id: string }>(name: string) {
-  const DATA = DATA_DIR;
-  const FILE = path.join(DATA, `${name}.json`);
-  let queue: Promise<unknown> = Promise.resolve();
+export const newId = () => randomUUID().replace(/-/g, "").slice(0, 12);
 
-  const list = async (): Promise<T[]> => {
-    try {
-      return JSON.parse(await fs.readFile(FILE, "utf8"));
-    } catch {
-      return [];
-    }
-  };
-
-  const write = <R>(fn: (all: T[]) => { all: T[]; result: R }) => {
-    const next = queue.then(async () => {
-      const { all, result } = fn(await list());
-      await fs.mkdir(DATA, { recursive: true });
-      await fs.writeFile(FILE + ".tmp", JSON.stringify(all, null, 2));
-      await fs.rename(FILE + ".tmp", FILE);
-      return result;
-    });
-    queue = next.catch(() => {});
-    return next;
-  };
-
+// A named set of documents (pieces, outfits, events…), stored by lib/docs.
+export function collection<T extends Doc>(kind: string) {
+  const list = () => docs().list<T>(kind);
+  const get = async (id: string) => (await list()).find((x) => x.id === id);
   return {
     list,
-    get: async (id: string) => (await list()).find((x) => x.id === id),
-    add: (item: Omit<T, "id">) => {
-      const full = { ...item, id: randomUUID().replace(/-/g, "").slice(0, 12) } as T;
-      return write((all) => ({ all: [...all, full], result: full }));
+    get,
+    put: async (doc: T) => {
+      await docs().put(kind, doc);
+      return doc;
     },
-    update: (id: string, patch: Partial<T>) =>
-      write((all) => {
-        let found: T | undefined;
-        const next = all.map((x) => (x.id === id ? (found = { ...x, ...patch, id }) : x));
-        return { all: next, result: found };
-      }),
-    updateAll: (fn: (x: T) => T) => write((all) => ({ all: all.map(fn), result: undefined })),
-    remove: (id: string) =>
-      write((all) => ({ all: all.filter((x) => x.id !== id), result: all.some((x) => x.id === id) })),
+    add: async (item: Omit<T, "id">) => {
+      const doc = { ...item, id: newId() } as T;
+      await docs().put(kind, doc);
+      return doc;
+    },
+    update: async (id: string, patch: Partial<T>) => {
+      const current = await get(id);
+      if (!current) return undefined;
+      const next = { ...current, ...patch, id } as T;
+      // A field patched to undefined is removed.
+      for (const k of Object.keys(patch)) if (patch[k as keyof T] === undefined) delete next[k as keyof T];
+      await docs().put(kind, next);
+      return next;
+    },
+    updateAll: async (fn: (x: T) => T) => {
+      const all = await list();
+      const changed = all.map(fn).filter((x, i) => JSON.stringify(x) !== JSON.stringify(all[i]));
+      await docs().putMany(kind, changed);
+    },
+    remove: async (id: string) => {
+      const existed = Boolean(await get(id));
+      await docs().remove(kind, id);
+      return existed;
+    },
   };
 }

@@ -32,7 +32,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 60px 40px 100px; }
 .ph.raw img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
 
 /* closet front: category covers */
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 16px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 16px; align-items: start; }
 .tiles .row { display: flex; justify-content: space-between; margin-top: 10px; }
 .cover { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; aspect-ratio: 3/4; }
 .cover .ph { aspect-ratio: auto; }
@@ -61,8 +61,6 @@ button.drop { width: 100%; }
 .tiles .arrange button:disabled { opacity: .3; cursor: default; }
 .tiles .arrange .rm { margin-left: auto; }
 .add-cat { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
-.add-cat form { display: flex; gap: 18px; align-items: baseline; }
-.add-cat input { border: none; border-bottom: 1px solid var(--ink); padding: 2px 0; outline: none; width: 200px; background: none; }
 .add-cat .err { color: #a33; }
 
 /* category page */

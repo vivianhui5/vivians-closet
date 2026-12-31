@@ -1,16 +1,20 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { DATA_DIR } from "./paths";
 import { DEFAULT_CATEGORIES, slug, type Category } from "./categories";
+import { collection } from "./collection";
+import { DATA_DIR } from "./paths";
 
-// data/categories.json holds the closet's categories in display order.
-const DATA = DATA_DIR;
-const FILE = path.join(DATA, "categories.json");
+// The closet's categories, in display order, kept as one settings document.
+type Setting = { id: "categories"; list: Category[] };
+const settings = collection<Setting>("settings");
 
 export async function listCategories(): Promise<Category[]> {
+  const doc = await settings.get("categories");
+  if (doc) return doc.list;
   try {
-    const list = JSON.parse(await fs.readFile(FILE, "utf8"));
-    if (Array.isArray(list) && list.every((c) => typeof c === "string")) return list;
+    // Older local closets kept them in data/categories.json.
+    const legacy = JSON.parse(await fs.readFile(path.join(DATA_DIR, "categories.json"), "utf8"));
+    if (Array.isArray(legacy) && legacy.every((c) => typeof c === "string")) return legacy;
   } catch {}
   return [...DEFAULT_CATEGORIES];
 }
@@ -19,9 +23,7 @@ let queue: Promise<unknown> = Promise.resolve();
 export function updateCategories(fn: (list: Category[]) => Category[]) {
   const next = queue.then(async () => {
     const list = fn(await listCategories());
-    await fs.mkdir(DATA, { recursive: true });
-    await fs.writeFile(FILE + ".tmp", JSON.stringify(list, null, 2));
-    await fs.rename(FILE + ".tmp", FILE);
+    await settings.put({ id: "categories", list });
     return list;
   });
   queue = next.catch(() => {});
