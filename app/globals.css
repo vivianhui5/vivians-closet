@@ -369,3 +369,5 @@ main.dropping { outline-color: var(--blue); }
 .nav .logo { font-weight: 600; }
 .nav .links a.on, .sec-h, .cat .list a.on, .u, .csel-list li.cur, .day.today .d, .card .actions .add { font-weight: 500; }
 .tiles .tile .empty, .cover .empty { opacity: 1; }
+.nav .logo { display: inline-flex; align-items: center; }
+.nav .logo .heart { margin-left: 4px; position: relative; top: -1px; }

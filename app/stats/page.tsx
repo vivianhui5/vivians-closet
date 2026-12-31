@@ -63,11 +63,7 @@ export default async function StatsPage() {
         <span>Stats</span>
       </div>
       <p className="g lede">
-        {closet.length} pieces · {wornLately} worn in the last {RECENT} days. Counted from outfits on your{" "}
-        <Link href="/calendar" className="u">
-          calendar
-        </Link>
-        .
+        {closet.length} pieces · {wornLately} worn in the last {RECENT} days
       </p>
 
       <div className="sec-h">
