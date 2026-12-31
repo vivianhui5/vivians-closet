@@ -1,3 +1,4 @@
+import { listCategories } from "@/lib/category-store";
 import { events, outfits } from "@/lib/plans";
 import { inCloset, listPieces, type Piece } from "@/lib/store";
 import OutfitGrid from "./outfit-grid";
@@ -5,7 +6,7 @@ import OutfitGrid from "./outfit-grid";
 export const dynamic = "force-dynamic";
 
 export default async function OutfitsPage({ searchParams }: { searchParams: Promise<{ piece?: string }> }) {
-  const [all, pieces, evs] = await Promise.all([outfits.list(), listPieces(), events.list()]);
+  const [all, pieces, evs, categories] = await Promise.all([outfits.list(), listPieces(), events.list(), listCategories()]);
   const closet = pieces.filter(inCloset);
   const byId = new Map(closet.map((p) => [p.id, p]));
   const looks = all
@@ -21,5 +22,5 @@ export default async function OutfitsPage({ searchParams }: { searchParams: Prom
     }));
   // Only pieces that are in at least one outfit are worth suggesting.
   const used = closet.filter((p) => looks.some((o) => o.pieces.some((x) => x.id === p.id)));
-  return <OutfitGrid looks={looks} pieces={used} initialPiece={(await searchParams).piece} />;
+  return <OutfitGrid looks={looks} pieces={used} closet={closet} categories={categories} initialPiece={(await searchParams).piece} />;
 }

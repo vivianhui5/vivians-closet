@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Outfit } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
-import { weekStart } from "@/lib/dates";
 import Cover from "../cover";
 import PieceImage from "../piece-image";
 
@@ -19,7 +18,7 @@ export default function OutfitBuilder({
   onDone,
 }: {
   planDate?: string;
-  onDone?: () => void; // set when shown in a modal: called after saving or deleting, instead of navigating
+  onDone: () => void; // called after saving or deleting
   pieces: Piece[];
   categories: string[];
   outfit?: Outfit;
@@ -35,13 +34,6 @@ export default function OutfitBuilder({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const back = event
-    ? `/calendar${event.date ? `?week=${weekStart(event.date)}` : ""}`
-    : planDate !== undefined
-      ? `/calendar${planDate ? `?week=${weekStart(planDate)}` : ""}`
-      : suitcase
-        ? `/packing/${suitcase.id}`
-        : "/outfits";
   const shown =
     filter === "All" ? pieces : filter === IN_SUITCASE ? packable : pieces.filter((p) => p.category === filter);
   const selected = chosen.map((id) => byId.get(id)!).filter(Boolean);
@@ -67,30 +59,17 @@ export default function OutfitBuilder({
       return setSaving(false);
     }
     router.refresh();
-    if (onDone) onDone();
-    else router.push(back);
+    onDone();
   };
 
   const remove = async () => {
     if (!outfit || !confirm("Delete this outfit? It will also come off the calendar and out of suitcases.")) return;
     await fetch(`/api/outfits/${outfit.id}`, { method: "DELETE" });
     router.refresh();
-    if (onDone) onDone();
-    else router.push("/outfits");
+    onDone();
   };
 
-  const header = (
-    <div className="h">
-      <span>
-        <Link href={back} className="g">
-          ← {event || planDate !== undefined ? "Calendar" : suitcase ? suitcase.name : "Outfit library"}
-        </Link>
-      </span>
-      {event && <span className="g">For {event.label}</span>}
-    </div>
-  );
-
-  const body = (
+  return (
       <div className="builder">
         <aside>
           <Cover all pieces={selected} empty="Pick pieces from your closet" />
@@ -150,13 +129,5 @@ export default function OutfitBuilder({
           )}
         </section>
       </div>
-  );
-
-  if (onDone) return body;
-  return (
-    <main>
-      {header}
-      {body}
-    </main>
   );
 }

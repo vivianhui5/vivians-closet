@@ -7,6 +7,7 @@ import type { Outfit } from "@/lib/plans";
 import type { Piece } from "@/lib/store";
 import Cover from "../cover";
 import PieceImage from "../piece-image";
+import OutfitModal from "../outfit-modal";
 import Sheet from "../sheet";
 import { iso, weekStart } from "@/lib/dates";
 
@@ -28,11 +29,24 @@ const words = (s: string) => s.toLowerCase().split(/\s+/).filter(Boolean);
 const matches = (p: Piece, q: string[]) =>
   q.every((w) => `${p.name} ${p.color} ${p.category}`.toLowerCase().includes(w));
 
-export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Look[]; pieces: Piece[]; initialPiece?: string }) {
+export default function OutfitGrid({
+  looks,
+  pieces,
+  closet,
+  categories,
+  initialPiece,
+}: {
+  looks: Look[];
+  pieces: Piece[]; // pieces used in some outfit, for search suggestions
+  closet: Piece[];
+  categories: string[];
+  initialPiece?: string;
+}) {
   const [text, setText] = useState("");
   const [piece, setPiece] = useState<Piece | undefined>(pieces.find((p) => p.id === initialPiece));
   const [open, setOpen] = useState(false);
   const [viewing, setViewing] = useState<Look | null>(null);
+  const [making, setMaking] = useState(false);
 
   const q = words(text);
   const suggestions = q.length ? pieces.filter((p) => matches(p, q)).slice(0, 6) : [];
@@ -58,7 +72,6 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
         <span>
           Outfit library <span className="g">{shown.length === looks.length ? looks.length : `${shown.length} of ${looks.length}`}</span>
         </span>
-        <Link href="/outfits/new">New outfit</Link>
       </div>
 
       <div className="search">
@@ -113,21 +126,20 @@ export default function OutfitGrid({ looks, pieces, initialPiece }: { looks: Loo
             </button>
           ))}
           {!piece && !q.length && (
-            <Link href="/outfits/new">
+            <button className="tile" onClick={() => setMaking(true)}>
               <Cover pieces={[]} empty="+ New outfit" />
-            </Link>
+            </button>
           )}
         </div>
+      )}
+
+      {making && (
+        <OutfitModal title="New outfit" onClose={() => setMaking(false)} pieces={closet} categories={categories} />
       )}
 
       {viewing && (
         <Sheet
           title={wornTitle(viewing.days)}
-          tools={
-            <Link href={`/outfits/${viewing.id}`} className="g link">
-              Edit outfit
-            </Link>
-          }
           onClose={() => setViewing(null)}
         >
           <div className="look-view">
